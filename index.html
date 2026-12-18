@@ -130,7 +130,7 @@
   }
   svg.arch-svg {
     width: 100%;
-    min-width: 760px;
+    min-width: 920px;
     height: auto;
     display: block;
   }
@@ -350,152 +350,172 @@
     <div class="arch-wrap">
       <div class="arch-canvas">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-          <strong style="font-size:13.5px; color:#fff;">Interactive Data Architecture Flowchart <span style="color:#94a3b8; font-weight:500;">(Click any box to trace live data flow &amp; formula)</span></strong>
-          <span class="pill green">Click Nodes to Highlight Paths</span>
+          <strong style="font-size:13.5px; color:#fff;">5-Layer Production Data &amp; Hybrid RAG Flowchart <span style="color:#94a3b8; font-weight:500;">(Click any box to trace live paths, sanitization &amp; reranking logic)</span></strong>
+          <span class="pill green">13 Interactive Production Nodes</span>
         </div>
-        <svg class="arch-svg" viewBox="0 0 880 415" xmlns="http://www.w3.org/2000/svg">
+        <svg class="arch-svg" viewBox="0 0 1080 425" xmlns="http://www.w3.org/2000/svg">
           <defs>
-            <marker id="arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+            <marker id="arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
               <path d="M 0 1 L 10 5 L 0 9 z" fill="#4f6d9e" />
             </marker>
-            <marker id="arrowActive" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+            <marker id="arrowActive" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
               <path d="M 0 1 L 10 5 L 0 9 z" fill="#34d399" />
             </marker>
-            <marker id="arrowPurple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+            <marker id="arrowPurple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
               <path d="M 0 1 L 10 5 L 0 9 z" fill="#818cf8" />
             </marker>
           </defs>
 
-          <!-- Swimlane Backgrounds -->
-          <rect x="8" y="8" width="196" height="362" rx="10" fill="#0c162b" stroke="#1e2d4d" />
-          <rect x="228" y="8" width="196" height="362" rx="10" fill="#0c162b" stroke="#1e2d4d" />
-          <rect x="448" y="8" width="196" height="362" rx="10" fill="#0c162b" stroke="#1e2d4d" />
-          <rect x="668" y="8" width="204" height="362" rx="10" fill="#0c162b" stroke="#1e2d4d" />
+          <!-- 5 Swimlane Backgrounds -->
+          <rect x="8" y="8" width="196" height="366" rx="10" fill="#0c162b" stroke="#1e2d4d" />
+          <rect x="224" y="8" width="196" height="366" rx="10" fill="#0c162b" stroke="#1e2d4d" />
+          <rect x="440" y="8" width="196" height="366" rx="10" fill="#0c162b" stroke="#1e2d4d" />
+          <rect x="656" y="8" width="196" height="366" rx="10" fill="#0c162b" stroke="#1e2d4d" />
+          <rect x="872" y="8" width="200" height="366" rx="10" fill="#0c162b" stroke="#1e2d4d" />
 
           <!-- Lane Headers -->
-          <text x="106" y="29" text-anchor="middle" fill="#34d399" font-size="10.5" font-weight="800" letter-spacing="1">1. PUBLIC DATA SOURCES</text>
-          <text x="326" y="29" text-anchor="middle" fill="#38bdf8" font-size="10.5" font-weight="800" letter-spacing="1">2. ENTITY &amp; CONTACT</text>
-          <text x="546" y="29" text-anchor="middle" fill="#f59e0b" font-size="10.5" font-weight="800" letter-spacing="1">3. CONVERSION ENGINE</text>
-          <text x="770" y="29" text-anchor="middle" fill="#818cf8" font-size="10.5" font-weight="800" letter-spacing="1">4. MOMENTUM &amp; LOOP</text>
+          <text x="106" y="28" text-anchor="middle" fill="#34d399" font-size="9.5" font-weight="800" letter-spacing="0.8">1. INGEST &amp; SANITIZE</text>
+          <text x="322" y="28" text-anchor="middle" fill="#38bdf8" font-size="9.5" font-weight="800" letter-spacing="0.8">2. POSTGRES + PGVECTOR</text>
+          <text x="538" y="28" text-anchor="middle" fill="#f59e0b" font-size="9.5" font-weight="800" letter-spacing="0.8">3. HYBRID RAG &amp; RERANK</text>
+          <text x="754" y="28" text-anchor="middle" fill="#a78bfa" font-size="9.5" font-weight="800" letter-spacing="0.8">4. ROUTE &amp; MOMENTUM</text>
+          <text x="972" y="28" text-anchor="middle" fill="#f472b6" font-size="9.5" font-weight="800" letter-spacing="0.8">5. EVALS &amp; ATTRIBUTION</text>
 
-          <!-- Connecting Arrows (Edges) -->
-          <path class="edge" data-from="form5500" data-to="entity_res" d="M 192 80 C 215 80, 215 88, 240 88" marker-end="url(#arrow)" />
-          <path class="edge" data-from="osha_fmcsa" data-to="entity_res" d="M 192 158 C 215 158, 215 104, 240 104" marker-end="url(#arrow)" />
-          <path class="edge" data-from="state_wc" data-to="entity_res" d="M 192 238 C 218 238, 215 118, 240 118" marker-end="url(#arrow)" />
-          <path class="edge" data-from="kff_hrsa" data-to="enrichment" d="M 192 318 C 215 318, 215 294, 240 294" marker-end="url(#arrow)" />
+          <!-- Connecting Arrows -->
+          <path class="edge" data-from="struct_feeds" data-to="sanitize" d="M 106 122 L 106 254" marker-end="url(#arrow)" />
+          <path class="edge" data-from="unstruct_feeds" data-to="sanitize" d="M 106 226 L 106 254" marker-end="url(#arrow)" />
 
-          <path class="edge" data-from="entity_res" data-to="niche_filter" d="M 326 128 L 326 156" marker-end="url(#arrow)" />
-          <path class="edge" data-from="niche_filter" data-to="enrichment" d="M 326 226 L 326 254" marker-end="url(#arrow)" />
+          <path class="edge" data-from="sanitize" data-to="sql_tables" d="M 192 288 C 212 288, 212 96, 236 96" marker-end="url(#arrow)" />
+          <path class="edge" data-from="sanitize" data-to="chunking" d="M 192 302 C 212 302, 212 194, 236 194" marker-end="url(#arrow)" />
+          <path class="edge" data-from="chunking" data-to="vec_index" d="M 322 230 L 322 260" marker-end="url(#arrow)" />
 
-          <path class="edge" data-from="entity_res" data-to="scoring" d="M 412 96 C 434 96, 434 92, 460 92" marker-end="url(#arrow)" />
-          <path class="edge" data-from="niche_filter" data-to="scoring" d="M 412 192 C 434 192, 434 106, 460 106" marker-end="url(#arrow)" />
-          <path class="edge" data-from="enrichment" data-to="scoring" d="M 412 288 C 436 288, 436 120, 460 120" marker-end="url(#arrow)" />
+          <path class="edge" data-from="sql_tables" data-to="stage1_rrf" d="M 408 92 C 428 92, 428 88, 452 88" marker-end="url(#arrow)" />
+          <path class="edge" data-from="vec_index" data-to="stage1_rrf" d="M 408 298 C 430 298, 430 108, 452 108" marker-end="url(#arrow)" />
+          <path class="edge" data-from="stage1_rrf" data-to="stage2_rerank" d="M 538 130 L 538 158" marker-end="url(#arrow)" />
+          <path class="edge" data-from="stage2_rerank" data-to="conv_rerank" d="M 538 232 L 538 260" marker-end="url(#arrow)" />
+          <path class="edge" data-from="sql_tables" data-to="conv_rerank" d="M 408 110 C 424 110, 426 286, 452 286" marker-end="url(#arrow)" />
 
-          <path class="edge" data-from="scoring" data-to="xdate_queue" d="M 546 130 L 546 156" marker-end="url(#arrow)" />
-          <path class="edge" data-from="xdate_queue" data-to="lead_router" d="M 546 226 L 546 254" marker-end="url(#arrow)" />
+          <path class="edge" data-from="conv_rerank" data-to="tier_router" d="M 624 296 C 646 296, 646 130, 668 130" marker-end="url(#arrow)" />
+          <path class="edge" data-from="tier_router" data-to="momentum_sync" d="M 754 174 L 754 226" marker-end="url(#arrow)" />
 
-          <path class="edge" data-from="scoring" data-to="momentum_sync" d="M 632 96 C 655 96, 655 112, 680 112" marker-end="url(#arrow)" />
-          <path class="edge" data-from="xdate_queue" data-to="momentum_sync" d="M 632 192 C 655 192, 655 130, 680 130" marker-end="url(#arrow)" />
-          <path class="edge" data-from="lead_router" data-to="momentum_sync" d="M 632 288 C 656 288, 656 146, 680 146" marker-end="url(#arrow)" />
+          <path class="edge" data-from="momentum_sync" data-to="attribution" d="M 840 268 C 860 268, 860 268, 884 268" marker-end="url(#arrow)" />
 
-          <path class="edge" data-from="momentum_sync" data-to="attribution" d="M 770 166 L 770 218" marker-end="url(#arrow)" />
-
-          <!-- Closed-Loop Feedback Arrow (Attribution -> Scoring) -->
-          <path class="edge feedback" data-from="attribution" data-to="scoring" d="M 770 296 L 770 392 L 546 392 L 546 332" marker-end="url(#arrowPurple)" />
-          <text x="658" y="406" text-anchor="middle" fill="#a5b4fc" font-size="10" font-weight="700">CLOSED-LOOP FEEDBACK: BOUND WC DEALS RE-WEIGHT SCORING &amp; BUDGET</text>
+          <!-- Closed-Loop Feedback Arrows (Evals + Attribution -> Conversion Reranker) -->
+          <path class="edge feedback" data-from="golden_eval" data-to="conv_rerank" d="M 972 174 L 972 198 L 642 198 L 642 308 L 626 308" marker-end="url(#arrowPurple)" />
+          <path class="edge feedback" data-from="attribution" data-to="conv_rerank" d="M 972 310 L 972 396 L 538 396 L 538 338" marker-end="url(#arrowPurple)" />
+          <text x="755" y="412" text-anchor="middle" fill="#a5b4fc" font-size="10" font-weight="700">CLOSED-LOOP FEEDBACK: GOLDEN EVALS + BOUND WC DEALS CONTINUOUSLY RE-WEIGHT RERANKER</text>
 
           <!-- LANE 1 NODES -->
-          <g class="svg-node selected" data-id="form5500" onclick="selectNode('form5500')">
-            <rect class="node-bg" x="20" y="46" width="172" height="66" />
-            <rect x="20" y="46" width="4.5" height="66" rx="2" fill="#10b981" />
-            <text x="32" y="63" fill="#34d399" font-size="9" font-weight="800">FEDERAL · DOL</text>
-            <text x="32" y="80" fill="#ffffff" font-size="12" font-weight="800">Form 5500 + Sched A</text>
-            <text x="32" y="96" fill="#94a3b8" font-size="10">50+ lives · AOR broker · X-date</text>
+          <g class="svg-node selected" data-id="struct_feeds" onclick="selectNode('struct_feeds')">
+            <rect class="node-bg" x="20" y="46" width="172" height="74" />
+            <rect x="20" y="46" width="4.5" height="74" rx="2" fill="#10b981" />
+            <text x="31" y="62" fill="#34d399" font-size="8.5" font-weight="800">BRONZE · STRUCTURED</text>
+            <text x="31" y="79" fill="#ffffff" font-size="11.5" font-weight="800">Public Federal &amp; State</text>
+            <text x="31" y="95" fill="#94a3b8" font-size="9.5">Form 5500 · OSHA · FMCSA</text>
+            <text x="31" y="109" fill="#94a3b8" font-size="9.5">State WC · 122 IRS CPEOs</text>
           </g>
-          <g class="svg-node" data-id="osha_fmcsa" onclick="selectNode('osha_fmcsa')">
-            <rect class="node-bg" x="20" y="125" width="172" height="66" />
-            <rect x="20" y="125" width="4.5" height="66" rx="2" fill="#10b981" />
-            <text x="32" y="142" fill="#34d399" font-size="9" font-weight="800">FEDERAL · RISK PAIN</text>
-            <text x="32" y="159" fill="#ffffff" font-size="12" font-weight="800">OSHA 300A &amp; FMCSA</text>
-            <text x="32" y="175" fill="#94a3b8" font-size="10">High DART · Fleet size · Alerts</text>
+          <g class="svg-node" data-id="unstruct_feeds" onclick="selectNode('unstruct_feeds')">
+            <rect class="node-bg" x="20" y="148" width="172" height="76" />
+            <rect x="20" y="148" width="4.5" height="76" rx="2" fill="#10b981" />
+            <text x="31" y="164" fill="#34d399" font-size="8.5" font-weight="800">BRONZE · UNSTRUCTURED</text>
+            <text x="31" y="181" fill="#ffffff" font-size="11.5" font-weight="800">Websites &amp; Carrier PDFs</text>
+            <text x="31" y="197" fill="#94a3b8" font-size="9.5">Crawl4AI + Docling parsers</text>
+            <text x="31" y="211" fill="#94a3b8" font-size="9.5">Ideal Profile · Shoptalk</text>
           </g>
-          <g class="svg-node" data-id="state_wc" onclick="selectNode('state_wc')">
-            <rect class="node-bg" x="20" y="204" width="172" height="66" />
-            <rect x="20" y="204" width="4.5" height="66" rx="2" fill="#10b981" />
-            <text x="32" y="221" fill="#34d399" font-size="9" font-weight="800">STATE WC + IRS</text>
-            <text x="32" y="238" fill="#ffffff" font-size="12" font-weight="800">State WC + IRS CPEO</text>
-            <text x="32" y="254" fill="#94a3b8" font-size="10">X-dates · State Fund · 122 CPEOs</text>
-          </g>
-          <g class="svg-node" data-id="kff_hrsa" onclick="selectNode('kff_hrsa')">
-            <rect class="node-bg" x="20" y="283" width="172" height="66" />
-            <rect x="20" y="283" width="4.5" height="66" rx="2" fill="#10b981" />
-            <text x="32" y="300" fill="#34d399" font-size="9" font-weight="800">REGIONAL PROOF</text>
-            <text x="32" y="317" fill="#ffffff" font-size="12" font-weight="800">MEPS-IC &amp; HRSA HPSA</text>
-            <text x="32" y="333" fill="#94a3b8" font-size="10">OR/WA/AK/WV cost &amp; care gaps</text>
+          <g class="svg-node" data-id="sanitize" onclick="selectNode('sanitize')">
+            <rect class="node-bg" x="20" y="256" width="172" height="80" />
+            <rect x="20" y="256" width="4.5" height="80" rx="2" fill="#10b981" />
+            <text x="31" y="272" fill="#34d399" font-size="8.5" font-weight="800">SILVER · HARD GATE</text>
+            <text x="31" y="289" fill="#ffffff" font-size="11.5" font-weight="800">Hard Sanitization Gate</text>
+            <text x="31" y="305" fill="#94a3b8" font-size="9.5">Pydantic · ZIP-pad · Dedupe</text>
+            <text x="31" y="319" fill="#6ee7b7" font-size="9.2" font-weight="700">Drops Revoked / DNC / Stale</text>
           </g>
 
           <!-- LANE 2 NODES -->
-          <g class="svg-node" data-id="entity_res" onclick="selectNode('entity_res')">
-            <rect class="node-bg" x="240" y="58" width="172" height="70" />
-            <rect x="240" y="58" width="4.5" height="70" rx="2" fill="#38bdf8" />
-            <text x="252" y="76" fill="#38bdf8" font-size="9" font-weight="800">GRAPH · DEDUPE</text>
-            <text x="252" y="93" fill="#ffffff" font-size="12" font-weight="800">Account &harr; AOR Graph</text>
-            <text x="252" y="109" fill="#94a3b8" font-size="10">Link 50+ W-2 firm to AOR broker</text>
+          <g class="svg-node" data-id="sql_tables" onclick="selectNode('sql_tables')">
+            <rect class="node-bg" x="236" y="56" width="172" height="78" />
+            <rect x="236" y="56" width="4.5" height="78" rx="2" fill="#38bdf8" />
+            <text x="247" y="73" fill="#38bdf8" font-size="8.5" font-weight="800">POSTGRES · EXACT SQL</text>
+            <text x="247" y="90" fill="#ffffff" font-size="11.5" font-weight="800">Relational Tables</text>
+            <text x="247" y="106" fill="#94a3b8" font-size="9.5">accounts · aor_agencies</text>
+            <text x="247" y="120" fill="#94a3b8" font-size="9.5">x_dates · osha · irs_cpeos</text>
           </g>
-          <g class="svg-node" data-id="niche_filter" onclick="selectNode('niche_filter')">
-            <rect class="node-bg" x="240" y="156" width="172" height="70" />
-            <rect x="240" y="156" width="4.5" height="70" rx="2" fill="#38bdf8" />
-            <text x="252" y="174" fill="#38bdf8" font-size="9" font-weight="800">QUALITY GATE</text>
-            <text x="252" y="191" fill="#ffffff" font-size="12" font-weight="800">Niche &amp; Website Gate</text>
-            <text x="252" y="207" fill="#94a3b8" font-size="10">Trucking/Staffing only; no P&amp;C</text>
+          <g class="svg-node" data-id="chunking" onclick="selectNode('chunking')">
+            <rect class="node-bg" x="236" y="156" width="172" height="74" />
+            <rect x="236" y="156" width="4.5" height="74" rx="2" fill="#38bdf8" />
+            <text x="247" y="173" fill="#38bdf8" font-size="8.5" font-weight="800">STRUCTURE-AWARE</text>
+            <text x="247" y="190" fill="#ffffff" font-size="11.5" font-weight="800">Contextual Chunking</text>
+            <text x="247" y="206" fill="#94a3b8" font-size="9.5">350–600 tok · Header Prepend</text>
+            <text x="247" y="220" fill="#94a3b8" font-size="9.5">content_hash Incremental</text>
           </g>
-          <g class="svg-node" data-id="enrichment" onclick="selectNode('enrichment')">
-            <rect class="node-bg" x="240" y="254" width="172" height="70" />
-            <rect x="240" y="254" width="4.5" height="70" rx="2" fill="#38bdf8" />
-            <text x="252" y="272" fill="#38bdf8" font-size="9" font-weight="800">CONTACT WATERFALL</text>
-            <text x="252" y="289" fill="#ffffff" font-size="12" font-weight="800">Decision-Maker Enrich</text>
-            <text x="252" y="305" fill="#94a3b8" font-size="10">VP Risk · CFO · AOR email/dial</text>
+          <g class="svg-node" data-id="vec_index" onclick="selectNode('vec_index')">
+            <rect class="node-bg" x="236" y="260" width="172" height="76" />
+            <rect x="236" y="260" width="4.5" height="76" rx="2" fill="#38bdf8" />
+            <text x="247" y="277" fill="#38bdf8" font-size="8.5" font-weight="800">HYBRID INDEX</text>
+            <text x="247" y="294" fill="#ffffff" font-size="11.5" font-weight="800">pgvector + tsvector</text>
+            <text x="247" y="310" fill="#94a3b8" font-size="9.5">HNSW Dense Vectors +</text>
+            <text x="247" y="324" fill="#94a3b8" font-size="9.5">BM25 Full-Text in 1 DB</text>
           </g>
 
           <!-- LANE 3 NODES -->
-          <g class="svg-node" data-id="scoring" onclick="selectNode('scoring')">
-            <rect class="node-bg" x="460" y="58" width="172" height="72" />
-            <rect x="460" y="58" width="4.5" height="72" rx="2" fill="#f59e0b" />
-            <text x="472" y="76" fill="#f59e0b" font-size="9" font-weight="800">0–100 MODEL</text>
-            <text x="472" y="93" fill="#ffffff" font-size="12" font-weight="800">WC Conversion Scorer</text>
-            <text x="472" y="109" fill="#94a3b8" font-size="10">Size 30 · Niche 20 · Pain 20</text>
+          <g class="svg-node" data-id="stage1_rrf" onclick="selectNode('stage1_rrf')">
+            <rect class="node-bg" x="452" y="56" width="172" height="74" />
+            <rect x="452" y="56" width="4.5" height="74" rx="2" fill="#f59e0b" />
+            <text x="463" y="73" fill="#f59e0b" font-size="8.5" font-weight="800">STAGE 1 · RECALL</text>
+            <text x="463" y="90" fill="#ffffff" font-size="11.5" font-weight="800">SQL + Hybrid RRF</text>
+            <text x="463" y="106" fill="#94a3b8" font-size="9.5">SQL Pre-Filter &rarr; BM25+Vec</text>
+            <text x="463" y="120" fill="#94a3b8" font-size="9.5">Reciprocal Rank Fusion Top 40</text>
           </g>
-          <g class="svg-node" data-id="xdate_queue" onclick="selectNode('xdate_queue')">
-            <rect class="node-bg" x="460" y="156" width="172" height="70" />
-            <rect x="460" y="156" width="4.5" height="70" rx="2" fill="#f59e0b" />
-            <text x="472" y="174" fill="#f59e0b" font-size="9" font-weight="800">TIMING ENGINE</text>
-            <text x="472" y="191" fill="#ffffff" font-size="12" font-weight="800">60–150d X-Date Queue</text>
-            <text x="472" y="207" fill="#94a3b8" font-size="10">Fires before carrier rate hikes</text>
+          <g class="svg-node" data-id="stage2_rerank" onclick="selectNode('stage2_rerank')">
+            <rect class="node-bg" x="452" y="158" width="172" height="74" />
+            <rect x="452" y="158" width="4.5" height="74" rx="2" fill="#f59e0b" />
+            <text x="463" y="175" fill="#f59e0b" font-size="8.5" font-weight="800">STAGE 2 · PRECISION</text>
+            <text x="463" y="192" fill="#ffffff" font-size="11.5" font-weight="800">Cross-Encoder Rerank</text>
+            <text x="463" y="208" fill="#94a3b8" font-size="9.5">Cohere 3.5 / BGE-v2 &rarr; Top 5</text>
+            <text x="463" y="222" fill="#fcd34d" font-size="9.2" font-weight="700">+ Abstain Confidence Gate</text>
           </g>
-          <g class="svg-node" data-id="lead_router" onclick="selectNode('lead_router')">
-            <rect class="node-bg" x="460" y="254" width="172" height="70" />
-            <rect x="460" y="254" width="4.5" height="70" rx="2" fill="#f59e0b" />
-            <text x="472" y="272" fill="#f59e0b" font-size="9" font-weight="800">SEGMENT ROUTER</text>
-            <text x="472" y="289" fill="#ffffff" font-size="12" font-weight="800">Tier A / Lead-Drop</text>
-            <text x="472" y="305" fill="#94a3b8" font-size="10">AOR · PEO Gate · Round-Robin</text>
+          <g class="svg-node" data-id="conv_rerank" onclick="selectNode('conv_rerank')">
+            <rect class="node-bg" x="452" y="260" width="172" height="76" />
+            <rect x="452" y="260" width="4.5" height="76" rx="2" fill="#f59e0b" />
+            <text x="463" y="277" fill="#f59e0b" font-size="8.5" font-weight="800">BUSINESS RANKER</text>
+            <text x="463" y="294" fill="#ffffff" font-size="11.5" font-weight="800">Conversion Reranker</text>
+            <text x="463" y="310" fill="#94a3b8" font-size="9.5">X-Date Decay + Multi-Signal</text>
+            <text x="463" y="324" fill="#94a3b8" font-size="9.5">+ RAG Fit &rarr; 0–100 Score</text>
           </g>
 
           <!-- LANE 4 NODES -->
+          <g class="svg-node" data-id="tier_router" onclick="selectNode('tier_router')">
+            <rect class="node-bg" x="668" y="92" width="172" height="82" />
+            <rect x="668" y="92" width="4.5" height="82" rx="2" fill="#a78bfa" />
+            <text x="679" y="109" fill="#c4b5fd" font-size="8.5" font-weight="800">SEGMENT ROUTER</text>
+            <text x="679" y="126" fill="#ffffff" font-size="11.5" font-weight="800">Tier A / X-Date Queue</text>
+            <text x="679" y="142" fill="#94a3b8" font-size="9.5">Tier A (&ge;75): AOR / Lead-Drop</text>
+            <text x="679" y="156" fill="#94a3b8" font-size="9.5">Tier B (50–74): X-Date Wait</text>
+          </g>
           <g class="svg-node" data-id="momentum_sync" onclick="selectNode('momentum_sync')">
-            <rect class="node-bg" x="680" y="88" width="180" height="78" />
-            <rect x="680" y="88" width="4.5" height="78" rx="2" fill="#818cf8" />
-            <text x="692" y="107" fill="#a5b4fc" font-size="9" font-weight="800">SYSTEM OF RECORD</text>
-            <text x="692" y="125" fill="#ffffff" font-size="12.5" font-weight="800">Momentum REST API</text>
-            <text x="692" y="142" fill="#94a3b8" font-size="10">Zero CRM switch · X-dates &amp; tasks</text>
-            <text x="692" y="156" fill="#6ee7b7" font-size="9.5" font-weight="700">POST /api/Insured/InsertOrUpdate</text>
+            <rect class="node-bg" x="668" y="226" width="172" height="84" />
+            <rect x="668" y="226" width="4.5" height="84" rx="2" fill="#a78bfa" />
+            <text x="679" y="243" fill="#c4b5fd" font-size="8.5" font-weight="800">SYSTEM OF RECORD</text>
+            <text x="679" y="260" fill="#ffffff" font-size="11.5" font-weight="800">Momentum REST API</text>
+            <text x="679" y="276" fill="#94a3b8" font-size="9.5">Idempotent n8n Upsert</text>
+            <text x="679" y="291" fill="#6ee7b7" font-size="9" font-weight="700">Score + X-Date + RAG Proof</text>
+          </g>
+
+          <!-- LANE 5 NODES -->
+          <g class="svg-node" data-id="golden_eval" onclick="selectNode('golden_eval')">
+            <rect class="node-bg" x="884" y="92" width="176" height="82" />
+            <rect x="884" y="92" width="4.5" height="82" rx="2" fill="#f472b6" />
+            <text x="895" y="109" fill="#f9a8d4" font-size="8.5" font-weight="800">QUALITY DRIFT GATE</text>
+            <text x="895" y="126" fill="#ffffff" font-size="11.5" font-weight="800">Golden Eval Set</text>
+            <text x="895" y="142" fill="#94a3b8" font-size="9.5">50–100 Eric-labeled rows</text>
+            <text x="895" y="156" fill="#94a3b8" font-size="9.5">Precision / Recall CI checks</text>
           </g>
           <g class="svg-node" data-id="attribution" onclick="selectNode('attribution')">
-            <rect class="node-bg" x="680" y="218" width="180" height="78" />
-            <rect x="680" y="218" width="4.5" height="78" rx="2" fill="#818cf8" />
-            <text x="692" y="237" fill="#a5b4fc" font-size="9" font-weight="800">CLOSED-LOOP ANALYTICS</text>
-            <text x="692" y="255" fill="#ffffff" font-size="12.5" font-weight="800">"What Converts" Ledger</text>
-            <text x="692" y="272" fill="#94a3b8" font-size="10">Reply &rarr; Quote &rarr; Bound rate</text>
-            <text x="692" y="286" fill="#a5b4fc" font-size="9.5" font-weight="700">By Niche &times; Trigger &times; Channel</text>
+            <rect class="node-bg" x="884" y="226" width="176" height="84" />
+            <rect x="884" y="226" width="4.5" height="84" rx="2" fill="#f472b6" />
+            <text x="895" y="243" fill="#f9a8d4" font-size="8.5" font-weight="800">CLOSED-LOOP OUTCOMES</text>
+            <text x="895" y="260" fill="#ffffff" font-size="11.5" font-weight="800">"What Converts" Ledger</text>
+            <text x="895" y="276" fill="#94a3b8" font-size="9.5">Momentum Deal Webhooks</text>
+            <text x="895" y="291" fill="#f9a8d4" font-size="9" font-weight="700">Replied &rarr; Quoted &rarr; Bound</text>
           </g>
         </svg>
       </div>
@@ -656,101 +676,109 @@ const DATA = {"reportDate": "8/7/2026", "totalEntities": 122, "totalParentBrands
 let selectedStateAbbr = "OR";
 
 const ARCH_NODES = {
-  form5500: {
-    tag: "LAYER 1 · FEDERAL PUBLIC DATA",
-    title: "DOL Form 5500 + Schedule A",
-    role: "Identifies 50+ employee accounts AND literally names the incumbent retail insurance agency/broker (Schedule A) earning commission on that account.",
-    inputs: "Public Department of Labor Form 5500 bulk CSVs (annual filings).",
-    formula: "Filter active_participants >= 50 + target NAICS -> extract Plan Year End (X-Date) + Schedule A Broker Name & City.",
-    outputs: "Feeds (2) Account <-> AOR Graph with verified incumbent broker targets."
+  struct_feeds: {
+    tag: "LAYER 1 · BRONZE STRUCTURED FEEDS",
+    title: "Public Federal & State Datasets",
+    role: "Ingests exact quantitative records: DOL Form 5500 + Schedule A (50+ lives & incumbent AOR broker), OSHA 300A injury rates, FMCSA fleets/alerts, State WC X-dates, and 122 active IRS CPEOs.",
+    inputs: "Scheduled Python ETL (Polars/DuckDB) pulling public federal/state CSVs & PDFs.",
+    formula: "Extract raw EIN, DOT#, NAICS, W-2 counts, DART rates, State Fund flags, and policy expiration dates.",
+    outputs: "Feeds Hard Sanitization Gate before touching any database table."
   },
-  osha_fmcsa: {
-    tag: "LAYER 1 · RISK & MOD SIGNALS",
-    title: "OSHA ITA 300A & FMCSA SAFER",
-    role: "Detects underwriting pain (high injury rates & crash alerts) that predicts rising Ex-Mods (> 1.15) and carrier non-renewals.",
-    inputs: "Public OSHA 300A establishment CSVs + FMCSA DOT Motor Carrier Census.",
-    formula: "OSHA DART rate > industry benchmark OR FMCSA power_units >= 20 (~$50K+ WC) with BASIC safety alert.",
-    outputs: "Feeds (3) WC Conversion Scorer (+20 pts Pain Signal)."
+  unstruct_feeds: {
+    tag: "LAYER 1 · BRONZE UNSTRUCTURED FEEDS",
+    title: "Agency Websites, Carrier PDFs & Shoptalk",
+    role: "Captures messy qualitative text that SQL cannot answer: what niches an agency actually writes, carrier underwriting appetite rules, Eric's Ideal Agent Profile, and Insurance Shoptalk transcripts.",
+    inputs: "Crawl4AI / Firecrawl (agency websites) + Docling (layout-aware PDF parser preserving tables).",
+    formula: "Strip navbars, footers, cookie banners, and boilerplate HTML into clean structured Markdown.",
+    outputs: "Feeds Hard Sanitization Gate for deduplication & freshness checks."
   },
-  state_wc: {
-    tag: "LAYER 1 · COVERAGE & PEO UNIVERSE",
-    title: "State WC Lookups + IRS CPEO",
-    role: "Confirms exact WC policy expiration date (X-date), flags Assigned Risk / State Fund carriers, and ingests 100% of active IRS Certified PEOs.",
-    inputs: "OR DCBS, FL DWC, TX TDI, NY WCB coverage lookups + irs.gov active-cpeos.pdf (122 live entities).",
-    formula: "Extract policy_exp_date (exact X-date) + flag State Fund / Assigned Risk carrier + deduplicate CPEO subsidiaries.",
-    outputs: "Feeds Tab 2 Live IRS CPEO Dataset & (3) 60-150 Day X-Date Queue."
+  sanitize: {
+    tag: "LAYER 1 · SILVER HARD SANITIZATION GATE",
+    title: "Hard Sanitization & Suppression Gate",
+    role: "Ensures zero dirty rows enter Postgres or Momentum — fixes PDF line-wraps, zero-pads NJ/MA ZIPs (08512), collapses subsidiary LLCs -> 1 parent brand, and drops bad records.",
+    inputs: "All Bronze structured & unstructured feeds + IRS Suspended/Revoked CPEO lists + Momentum DNC/existing clients.",
+    formula: "Pydantic schema validation + USPS/EIN/DOT entity resolution + drop stale (>24 mo), revoked, or DNC records.",
+    outputs: "Clean Silver records routed to Postgres SQL Tables & Contextual Chunking."
   },
-  kff_hrsa: {
-    tag: "LAYER 1 · REGIONAL PAIN PROOF",
-    title: "AHRQ MEPS-IC & HRSA HPSA",
-    role: "Supplies verified state/county healthcare cost & primary-care shortage stats so outreach leads with credible local proof instead of generic pitches.",
-    inputs: "AHRQ MEPS-IC state/firm-size tables, Oregon OHA, KFF, and HRSA HPSA shortage designations.",
-    formula: "Match employer/agent state & county -> inject verified family premium & unmet primary-care gap %.",
-    outputs: "Feeds Tab 3 State Data & Momentum outreach personalization fields."
+  sql_tables: {
+    tag: "LAYER 2 · UNIFIED POSTGRES (SQL BRAIN)",
+    title: "Relational Tables (Exact Numbers & X-Dates)",
+    role: "Holds exact structured data (accounts, aor_agencies, x_dates, osha_fmcsa_signals, irs_cpeos) inside the same Postgres DB as vectors — zero cross-DB sync bugs.",
+    inputs: "Sanitized Silver records keyed by deterministic external_entity_id.",
+    formula: "Exact SQL queries: WHERE w2_count >= 50 AND days_to_xdate <= 150 AND dnc_suppressed = false.",
+    outputs: "Pre-filters Stage 1 Hybrid Recall and feeds quantitative signals to Conversion Reranker."
   },
-  entity_res: {
-    tag: "LAYER 2 · ENTITY RESOLUTION",
-    title: "Account <-> Incumbent AOR Graph",
-    role: "Eliminates duplicate LLCs (e.g., 18 ADP TotalSource entities -> 1 brand) and links every 50+ W-2 target employer to its incumbent retail agency.",
-    inputs: "Form 5500, OSHA, FMCSA, IRS CPEO, and existing Momentum CRM export.",
-    formula: "Normalize legal names + EIN/DOT/Address matching -> suppress existing Momentum duplicates.",
-    outputs: "Clean unified entity records ready for niche gating."
+  chunking: {
+    tag: "LAYER 2 · STRUCTURE-AWARE CHUNKING",
+    title: "Contextual Chunking + content_hash",
+    role: "Splits websites & carrier PDFs by headings/tables (never mid-sentence) and prepends a context header so every chunk is self-contained.",
+    inputs: "Sanitized Markdown docs from Crawl4AI & Docling.",
+    formula: "350-600 tokens (~60 overlap) + prepend '[Agency | State | Section | Date]' + SHA-256 content_hash for incremental re-indexing.",
+    outputs: "Only new/changed chunks get embedded into pgvector + tsvector."
   },
-  niche_filter: {
-    tag: "LAYER 2 · QUALITY GATE",
-    title: "Niche & Agency Website Classifier",
-    role: "Prevents wasted outreach by verifying agencies actually write commercial Trucking, Temp Staffing, Last-Mile Delivery, or Construction — blocking personal-lines shops.",
-    inputs: "Agency websites, NAICS codes, and Eric's Ideal Agent Profile rules.",
-    formula: "Pass only commercial AOR specialists matching 50+ lives / $50K+ WC book profile.",
-    outputs: "Verified PASS-only agency list sent to Contact Enrichment."
+  vec_index: {
+    tag: "LAYER 2 · UNIFIED HYBRID INDEX",
+    title: "pgvector (HNSW) + tsvector (BM25)",
+    role: "Stores dense semantic embeddings AND full-text BM25 keyword vectors inside the same Postgres doc_chunks table.",
+    inputs: "Contextualized chunks embedded via text-embedding-3-small / Voyage-3.",
+    formula: "HNSW cosine index (meaning) + GIN tsvector index (exact codes like 'NAICS 484', 'Amazon DSP').",
+    outputs: "Queried jointly in Stage 1 Hybrid Recall."
   },
-  enrichment: {
-    tag: "LAYER 2 · CONTACT ENRICHMENT",
-    title: "Decision-Maker Contact Waterfall",
-    role: "Turns company-level public records into callable people: VP of Risk, VP of Benefits, CFO (PEOs), and Commercial AOR Producers (Agencies).",
-    inputs: "PASS-only parent brands & agencies -> Apollo / Sales Navigator / verified email waterfall.",
-    formula: "Verify work email (SMTP/bounce check) + direct dial + LinkedIn profile URL.",
-    outputs: "Contact-ready records (+15 pts in Conversion Scorer)."
+  stage1_rrf: {
+    tag: "LAYER 3 · STAGE 1 HYBRID RECALL",
+    title: "SQL Pre-Filter + Hybrid RRF (Top 40)",
+    role: "Runs exact SQL metadata filtering first, then combines BM25 keyword hits and pgvector semantic hits using Reciprocal Rank Fusion (RRF).",
+    inputs: "Relational SQL filter + doc_chunks hybrid index.",
+    formula: "RRF_score = 1/(60 + rank_bm25) + 1/(60 + rank_vector) -> return Top 40 candidate chunks.",
+    outputs: "Passes Top 40 high-recall candidates to Stage 2 Cross-Encoder Reranker."
   },
-  scoring: {
-    tag: "LAYER 3 · QUALIFICATION MODEL",
-    title: "0-100 WC Conversion Scorer",
-    role: "Ranks every account and broker objectively by conversion probability before touching Momentum or spending outreach credits.",
-    inputs: "Enriched Account <-> AOR Graph + Pain Signals + X-Date.",
-    formula: "Size/Premium (30) + Niche Fit (20) + High-Mod/Pain (20) + 60-150d X-Date (15) + Verified Contact (15).",
-    outputs: "Tier A (>=75) Immediate Action | Tier B (50-74) X-Date Queue | Tier C (<50) Dropped."
+  stage2_rerank: {
+    tag: "LAYER 3 · STAGE 2 CROSS-ENCODER RERANKER",
+    title: "Cross-Encoder Rerank + Abstain Gate",
+    role: "Reads (query, chunk) pairs jointly to score true relevance — discarding noisy chunks and refusing to guess when evidence is weak.",
+    inputs: "Top 40 RRF candidates -> Cohere Rerank 3.5 or self-hosted BGE-Reranker-v2.",
+    formula: "Keep Top 3-5 chunks > min_confidence_threshold; if max_score < threshold -> ABSTAIN ('insufficient evidence').",
+    outputs: "Verified qualitative fit + exact proof snippet sent to Conversion Reranker."
   },
-  xdate_queue: {
-    tag: "LAYER 3 · TIMING ENGINE",
-    title: "60-150 Day X-Date Trigger Queue",
-    role: "Captures renewal timing (~80% of WC conversion) so non-renewing accounts are never wasted — they automatically wake up 120 days before next renewal.",
-    inputs: "Policy expiration dates from State WC lookups, Form 5500, and Momentum.",
-    formula: "IF days_to_renewal BETWEEN 60 AND 150 -> promote to active outreach / call task.",
-    outputs: "Timed warm follow-up tasks inside Momentum."
+  conv_rerank: {
+    tag: "LAYER 3 · ACCOUNT CONVERSION RERANKER",
+    title: "Multi-Signal WC Conversion Reranker",
+    role: "Combines RAG qualitative fit with exact SQL numbers, X-date urgency decay, and Momentum win-rate weights into a dynamic 0-100 conversion rank.",
+    inputs: "SQL pain/size/X-date signals + Stage 2 RAG verdict + Closed-Loop attribution weights.",
+    formula: "Size(30) + Niche(20) + Pain(20) + X-Date 60-150d Decay Boost(15) + Verified Contact(15) x Multi-Signal Multiplier.",
+    outputs: "Ranked Tier A (>=75), Tier B (50-74), and Tier C (<50 auto-filtered)."
   },
-  lead_router: {
-    tag: "LAYER 3 · ROUTING",
-    title: "Tier A / Round-Robin Lead Router",
-    role: "Routes scored leads by channel: AOR outreach sequences, 1-click Whale PEO approval, or $50K+ telemarketed renewal Round-Robin Lead-Drop / Internal Direct.",
-    inputs: "Tier A scored accounts + telemarketed $50K+ WC renewal feed.",
-    formula: "Route by segment: Path 1 AORs | Path 2 Top-50 PEO Gate | Uber-Style 1st-to-Claim vs Internal Direct.",
-    outputs: "Structured assignment payloads pushed to Momentum."
+  tier_router: {
+    tag: "LAYER 4 · SEGMENT ROUTING",
+    title: "Tier A Active / X-Date Queue Router",
+    role: "Prevents premature outreach by routing accounts strictly by score and renewal timing — capturing non-renewing accounts into the X-Date Queue for next year.",
+    inputs: "Scored & reranked accounts/AORs + telemarketed $50K+ WC renewal feed.",
+    formula: "Tier A (>=75) -> Active AOR Outreach / Top-50 PEO Gate / Round-Robin Lead-Drop | Tier B (50-74) -> Auto-wake 120d before X-Date.",
+    outputs: "Clean action payloads queued for Momentum sync."
   },
   momentum_sync: {
     tag: "LAYER 4 · SYSTEM OF RECORD",
     title: "Momentum (NowCerts) REST API",
-    role: "Zero CRM migration — Eric keeps Momentum as the single source of truth for agents, X-dates, lead claims, tasks, and bound policies.",
-    inputs: "Scored, deduplicated JSON payloads via n8n webhook bridge.",
-    formula: "Upsert via Momentum REST API (/api/Insured/InsertOrUpdate & /api/Task/Insert) with custom trigger tags.",
-    outputs: "Live records, X-dates, and click-to-call queues inside Momentum."
+    role: "Zero CRM migration — idempotent n8n upserts write clean scores, exact X-dates, pain flags, and RAG proof snippets straight into Eric's existing Momentum CRM.",
+    inputs: "Routed Tier A/B JSON payloads keyed by external_entity_id.",
+    formula: "POST /api/Insured/InsertOrUpdate + /api/Task/Insert with retry queue and duplicate protection.",
+    outputs: "Live call queues, X-date reminders, and deal records inside Momentum."
+  },
+  golden_eval: {
+    tag: "LAYER 5 · OFFLINE EVAL GATE",
+    title: "Golden Eval Set (50-100 Rows)",
+    role: "Prevents silent quality regressions: every change to chunking, prompts, or reranker weights must pass precision/recall checks against Eric-verified examples.",
+    inputs: "50-100 human-labeled agencies & accounts (True Ideal Agent vs Personal-Lines False Positive).",
+    formula: "CI check: Precision >= 90% on commercial niche classification + zero hallucinated proof citations.",
+    outputs: "Gates production deployments to Conversion Reranker."
   },
   attribution: {
-    tag: "LAYER 4 · CLOSED LOOP",
+    tag: "LAYER 5 · CLOSED-LOOP ATTRIBUTION",
     title: "'What Converts' Attribution Ledger",
-    role: "Answers the long-term business question: which exact Niche x Trigger x Channel produces replies, quotes, and bound WC policies.",
-    inputs: "Momentum deal stage webhooks (Replied -> Quoted -> Bound -> Lost).",
-    formula: "Group conversion rate & revenue by trigger_source (OSHA High-Mod vs X-Date vs Lead-Drop vs PEO).",
-    outputs: "Monthly feedback loop that doubles down on the highest-converting data segments."
+    role: "Measures real-world WC conversion by Niche x Trigger x Channel and feeds win-rate weights back into the Conversion Reranker automatically.",
+    inputs: "Momentum deal-stage webhooks (Replied -> Quoted -> Bound -> Lost).",
+    formula: "Compute quote_rate & bound_premium per trigger_source (OSHA High-Mod vs State Fund vs X-Date vs Lead-Drop).",
+    outputs: "Dashed feedback loop continuously re-weights Conversion Reranker toward what actually binds."
   }
 };
 
@@ -771,16 +799,16 @@ function selectNode(key) {
       <span class="pill green">${n.tag}</span>
       <h3 style="margin-top:8px; margin-bottom:6px;">${n.title}</h3>
       <p style="font-size:12.5px; color:#cbd5e1; line-height:1.45;">${n.role}</p>
-      <div class="insp-block"><div class="insp-lbl">Inputs / Data Source</div>${n.inputs}</div>
+      <div class="insp-block"><div class="insp-lbl">Inputs / Tooling</div>${n.inputs}</div>
       <div class="insp-block"><div class="insp-lbl">Exact Logic / Formula</div>${n.formula}</div>
       <div class="insp-block"><div class="insp-lbl">Downstream Output</div>${n.outputs}</div>
     </div>
-    <div style="margin-top:10px; font-size:11px; color:#94a3b8;">Click any box on the flowchart to highlight its connected data paths and inspect its formula.</div>
+    <div style="margin-top:10px; font-size:11px; color:#94a3b8;">Click any of the 13 boxes on the flowchart to highlight connected paths and inspect its exact production logic.</div>
   `;
 }
 
 function init() {
-  selectNode("form5500");
+  selectNode("struct_feeds");
   const sf = document.getElementById("stateFilter");
   DATA.states.forEach(st => {
     const opt = document.createElement("option");
