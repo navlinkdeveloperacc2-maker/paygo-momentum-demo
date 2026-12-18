@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>PayGo Insurance — Momentum Quick-Win Interactive Prototype</title>
+<title>PayGo Insurance — Data-Driven WC Targeting &amp; Momentum Engine</title>
 <style>
   :root {
     --bg: #0b1324;
@@ -16,7 +16,6 @@
     --sky: #38bdf8;
     --indigo: #818cf8;
     --amber: #f59e0b;
-    --rose: #f43f5e;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
@@ -102,7 +101,7 @@
 
   .grid-2 {
     display: grid;
-    grid-template-columns: 1fr 1.25fr;
+    grid-template-columns: 1.15fr 1fr;
     gap: 16px;
   }
   @media (max-width: 960px) { .grid-2 { grid-template-columns: 1fr; } }
@@ -114,22 +113,110 @@
   }
   .card h3 { font-size: 15px; font-weight: 800; color: #fff; margin-bottom: 10px; }
 
-  .btn {
-    background: var(--emerald);
-    color: #052e16;
-    border: none;
-    padding: 8px 14px;
-    border-radius: 6px;
-    font-weight: 800;
-    font-size: 12.5px;
-    cursor: pointer;
-    transition: opacity 0.15s;
+  /* Interactive Architecture Map */
+  .arch-wrap {
+    display: grid;
+    grid-template-columns: 1.55fr 1fr;
+    gap: 14px;
+    margin-bottom: 16px;
   }
-  .btn.secondary { background: var(--panel-2); color: var(--text); border: 1px solid var(--border); }
-  .btn.indigo { background: #6366f1; color: #fff; }
-  .btn.amber { background: var(--amber); color: #1c1917; }
-  .btn:disabled { opacity: 0.4; cursor: not-allowed; }
-  .btn:hover:not(:disabled) { opacity: 0.9; }
+  @media (max-width: 1020px) { .arch-wrap { grid-template-columns: 1fr; } }
+  .arch-canvas {
+    background: #070d1a;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px;
+    overflow-x: auto;
+  }
+  .arch-lanes {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(150px, 1fr));
+    gap: 14px;
+    position: relative;
+  }
+  .lane-title {
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    color: #94a3b8;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+    padding-bottom: 4px;
+    border-bottom: 1px dashed #24365b;
+  }
+  .arch-node {
+    background: #111c33;
+    border: 1.5px solid #24365b;
+    border-left: 4px solid var(--emerald);
+    border-radius: 8px;
+    padding: 9px 10px;
+    margin-bottom: 9px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .arch-node.l2 { border-left-color: var(--sky); }
+  .arch-node.l3 { border-left-color: var(--amber); }
+  .arch-node.l4 { border-left-color: var(--indigo); }
+  .arch-node:hover { transform: translateY(-1px); border-color: #6ee7b7; }
+  .arch-node.selected {
+    background: #162a4a;
+    border-color: var(--emerald);
+    box-shadow: 0 0 0 2px rgba(16,185,129,0.28);
+  }
+  .arch-node .n-tag { font-size: 9.5px; font-weight: 800; color: #34d399; text-transform: uppercase; letter-spacing: 0.06em; }
+  .arch-node.l2 .n-tag { color: var(--sky); }
+  .arch-node.l3 .n-tag { color: var(--amber); }
+  .arch-node.l4 .n-tag { color: var(--indigo); }
+  .arch-node .n-title { font-size: 12.5px; font-weight: 800; color: #fff; margin: 2px 0; }
+  .arch-node .n-sub { font-size: 11px; color: #94a3b8; line-height: 1.3; }
+  .inspector {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--emerald);
+    border-radius: 10px;
+    padding: 15px 17px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .insp-block {
+    background: #0b1324;
+    border: 1px solid #1e2d4d;
+    border-radius: 7px;
+    padding: 9px 11px;
+    margin-top: 8px;
+    font-size: 12px;
+    color: #cbd5e1;
+  }
+  .insp-lbl {
+    font-size: 10px; font-weight: 800; color: #34d399; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 3px;
+  }
+
+  /* Data Pipeline Flow */
+  .flow-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  @media (max-width: 960px) { .flow-grid { grid-template-columns: 1fr 1fr; } }
+  .flow-step {
+    background: #0b1324;
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--emerald);
+    border-radius: 9px;
+    padding: 12px 14px;
+  }
+  .flow-step.s2 { border-top-color: var(--sky); }
+  .flow-step.s3 { border-top-color: var(--amber); }
+  .flow-step.s4 { border-top-color: var(--indigo); }
+  .flow-num { font-size: 10.5px; font-weight: 800; color: #34d399; letter-spacing: 0.08em; text-transform: uppercase; }
+  .flow-step.s2 .flow-num { color: var(--sky); }
+  .flow-step.s3 .flow-num { color: var(--amber); }
+  .flow-step.s4 .flow-num { color: var(--indigo); }
+  .flow-step h4 { font-size: 14px; font-weight: 800; color: #fff; margin: 4px 0 6px; }
+  .flow-step ul { list-style: none; font-size: 12px; color: #cbd5e1; line-height: 1.5; }
+  .flow-step ul li::before { content: "▸ "; color: var(--emerald); font-weight: 800; }
 
   .pill {
     display: inline-block;
@@ -141,85 +228,20 @@
   .pill.green { background: rgba(16,185,129,0.18); color: #6ee7b7; }
   .pill.blue { background: rgba(56,189,248,0.18); color: #7dd3fc; }
   .pill.amber { background: rgba(245,158,11,0.18); color: #fcd34d; }
-  .pill.rose { background: rgba(244,63,94,0.18); color: #fda4af; }
   .pill.indigo { background: rgba(129,140,248,0.2); color: #c7d2fe; }
 
-  /* QW1 Calculator */
-  .preset-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
-  .preset-btn {
-    background: #0b1324;
-    border: 1px solid var(--border);
-    color: var(--text);
-    padding: 6px 10px;
+  .btn {
+    background: var(--emerald);
+    color: #052e16;
+    border: none;
+    padding: 8px 14px;
     border-radius: 6px;
-    font-size: 12px;
-    font-weight: 700;
+    font-weight: 800;
+    font-size: 12.5px;
     cursor: pointer;
   }
-  .preset-btn.active, .preset-btn:hover { border-color: var(--emerald); color: #6ee7b7; }
-  .field { margin-bottom: 12px; }
-  .field label { display: flex; justify-content: space-between; font-size: 12.5px; color: #cbd5e1; margin-bottom: 4px; font-weight: 600; }
-  .field input[type="range"] { width: 100%; accent-color: var(--emerald); }
-  .field input[type="text"], .field input[type="number"] {
-    width: 100%;
-    background: #0b1324;
-    border: 1px solid var(--border);
-    color: #fff;
-    padding: 7px 10px;
-    border-radius: 6px;
-    font-size: 13px;
-  }
-
-  /* Printable Quote Sheet */
-  .quote-sheet {
-    background: #ffffff;
-    color: #0f172a;
-    border-radius: 10px;
-    padding: 18px 20px;
-    border: 2px solid #10b981;
-  }
-  .qs-head {
-    background: #0f172a;
-    color: #fff;
-    padding: 12px 15px;
-    border-radius: 8px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 12px;
-  }
-  .qs-cards {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 10px;
-    margin-bottom: 12px;
-  }
-  .qs-mini {
-    background: #f8fafc;
-    border: 1px solid #cbd5e1;
-    border-top: 3px solid #0ea5e9;
-    border-radius: 7px;
-    padding: 9px 11px;
-  }
-  .qs-mini.em { border-top-color: #10b981; background: #ecfdf5; }
-  .qs-mini .v { font-size: 18px; font-weight: 800; color: #0f172a; }
-  .qs-mini.em .v { color: #047857; }
-  .qs-mini .l { font-size: 10.5px; font-weight: 700; color: #475569; text-transform: uppercase; }
-  .qs-table { width: 100%; border-collapse: collapse; font-size: 12.5px; margin-bottom: 10px; }
-  .qs-table th { background: #0f172a; color: #fff; padding: 7px 9px; text-align: left; font-size: 11px; }
-  .qs-table td { padding: 7px 9px; border-bottom: 1px solid #e2e8f0; }
-  .qs-table tr.total td { background: #ecfdf5; font-weight: 800; color: #065f46; }
-  .qs-broker {
-    background: #fffbeb;
-    border: 1px solid #fcd34d;
-    border-radius: 7px;
-    padding: 8px 12px;
-    font-size: 12px;
-    color: #78350f;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-  }
+  .btn.secondary { background: var(--panel-2); color: var(--text); border: 1px solid var(--border); }
+  .btn:hover { opacity: 0.9; }
 
   /* Tables */
   .toolbar {
@@ -249,7 +271,7 @@
     overflow: auto;
     max-height: 500px;
   }
-  table.dark { width: 100%; border-collapse: collapse; font-size: 13px; }
+  table.dark { width: 100%; border-collapse: collapse; font-size: 12.8px; }
   table.dark thead th {
     position: sticky; top: 0; background: #0f172a; color: #94a3b8; text-align: left;
     padding: 10px 12px; font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em;
@@ -257,6 +279,17 @@
   }
   table.dark tbody td { padding: 9px 12px; border-bottom: 1px solid #1e2d4d; vertical-align: middle; }
   table.dark tbody tr:hover { background: rgba(56, 189, 248, 0.06); }
+
+  /* Scoring Bar */
+  .score-row {
+    margin-bottom: 11px;
+  }
+  .score-head {
+    display: flex; justify-content: space-between; font-size: 12.5px; margin-bottom: 4px;
+  }
+  .bar-track { background: #0b1324; border-radius: 999px; height: 10px; overflow: hidden; border: 1px solid var(--border); }
+  .bar-fill { height: 100%; background: linear-gradient(90deg, #10b981, #38bdf8); }
+  .bar-fill.warn { background: linear-gradient(90deg, #ef4444, #f59e0b); }
 
   /* QW4 State Cards */
   .state-selector {
@@ -279,8 +312,6 @@
   .state-btn .st-sub { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
   .stat-row { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #1e2d4d; font-size: 13px; }
   .stat-row strong { color: #fff; }
-  .bar-track { background: #0b1324; border-radius: 999px; height: 12px; overflow: hidden; margin: 8px 0 4px; border: 1px solid var(--border); }
-  .bar-fill { height: 100%; background: linear-gradient(90deg, #ef4444, #f59e0b); }
   .hook-box {
     background: #0b1324; border: 1px solid var(--border); border-left: 4px solid var(--emerald);
     border-radius: 8px; padding: 12px 14px; font-size: 13px; color: #e2e8f0; margin-bottom: 12px;
@@ -289,173 +320,231 @@
     font-size: 11px; font-weight: 800; color: #34d399; text-transform: uppercase; letter-spacing: 0.08em;
     margin-bottom: 5px; display: flex; justify-content: space-between; align-items: center;
   }
-
-  /* QW5 Uber-Style Lead-Drop Simulator */
-  .agent-phones {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 12px;
-    margin-top: 14px;
-  }
-  @media (max-width: 900px) { .agent-phones { grid-template-columns: 1fr; } }
-  .phone-card {
-    background: #0b1324;
-    border: 1.5px solid var(--border);
-    border-radius: 12px;
-    padding: 14px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-  }
-  .phone-card.won { border-color: var(--emerald); background: rgba(16,185,129,0.1); }
-  .phone-card.locked { opacity: 0.58; border-color: #475569; }
-  .sms-bubble {
-    background: #162442;
-    border: 1px solid #2b4170;
-    border-radius: 8px;
-    padding: 10px;
-    font-size: 12.2px;
-    color: #e2e8f0;
-    margin: 10px 0;
-  }
-
   pre.json-box {
     background: #070d1a; border: 1px solid var(--border); border-radius: 8px;
-    padding: 14px; font-size: 12px; color: #7dd3fc; overflow: auto; max-height: 440px;
-  }
-
-  @media print {
-    body * { visibility: hidden; }
-    #printableQuote, #printableQuote * { visibility: visible; }
-    #printableQuote { position: absolute; left: 0; top: 0; width: 100%; border: none; }
+    padding: 14px; font-size: 12px; color: #7dd3fc; overflow: auto; max-height: 460px;
   }
 </style>
 </head>
 <body>
 <header>
   <div>
-    <div class="kicker">SLEDIQ CONSULTING · LIVE WORKING PROTOTYPE FOR PAYGO INSURANCE</div>
-    <h1>PayGo Insurance — Momentum Quick-Win Interactive Prototype</h1>
-    <p>2-in-1 Bundle Calculator · Live IRS CPEO Directory (122 Entities / 67 Brands) · Oregon &amp; State Healthcare Proof · "Uber-Style" Round-Robin Lead-Drop</p>
+    <div class="kicker">SLEDIQ CONSULTING · LONG-TERM DATA ARCHITECTURE &amp; LIVE PUBLIC DATA ENGINE</div>
+    <h1>PayGo Insurance — Data-Driven WC Targeting &amp; Momentum Pipeline</h1>
+    <p>Conversion Triggers · Public Federal/State Datasets · Live IRS CPEO Directory (122 Entities / 67 Brands) · Oregon &amp; State Healthcare Benchmarks</p>
   </div>
-  <div class="badge">LIVE PROTOTYPE · MOMENTUM CRM READY</div>
+  <div class="badge">DATA-FIRST ENGINE · MOMENTUM CRM</div>
 </header>
 
 <div class="container">
   <div class="kpis">
     <div class="kpi">
-      <div class="kpi-val" id="kpiBundle">$80,400/yr</div>
-      <div class="kpi-lbl">QW1 · 2-in-1 Employer Savings</div>
-      <div class="kpi-sub">WC + PayGo Payroll + Preventative Care</div>
+      <div class="kpi-val">60–120 Days</div>
+      <div class="kpi-lbl">#1 WC Conversion Trigger</div>
+      <div class="kpi-sub">X-Date renewal window + High-Mod pain</div>
     </div>
     <div class="kpi sky">
       <div class="kpi-val"><span id="kpiApproved">10</span> / 67</div>
-      <div class="kpi-lbl">QW3 · Approved IRS CPEO Whales</div>
-      <div class="kpi-sub">Live irs.gov pull (8/7/2026)</div>
+      <div class="kpi-lbl">Live IRS CPEO Parent Brands</div>
+      <div class="kpi-sub">122 legal entities (irs.gov 8/7/2026)</div>
     </div>
     <div class="kpi amber">
       <div class="kpi-val">6.24M</div>
-      <div class="kpi-lbl">QW4 · HPSA Shortage Pop</div>
-      <div class="kpi-sub">OR, WA, AK, WV (618 HPSA zones)</div>
+      <div class="kpi-lbl">HPSA Shortage Pop (OR/WA/AK/WV)</div>
+      <div class="kpi-sub">618 Primary Care HPSA zones (HRSA/KFF)</div>
     </div>
     <div class="kpi indigo">
-      <div class="kpi-val" id="kpiLeadsClaimed">0</div>
-      <div class="kpi-lbl">QW5 · Leads Claimed / Routed</div>
-      <div class="kpi-sub">Atomic 1st-to-claim + Internal Direct</div>
+      <div class="kpi-val">50+ / $50K+</div>
+      <div class="kpi-lbl">Data Qualification Floor</div>
+      <div class="kpi-sub">Form 5500 · OSHA 300A · FMCSA · State WC</div>
     </div>
   </div>
 
   <div class="tabs">
-    <button class="tab-btn active" onclick="switchTab('qw1', this)">1. QW1 · 2-in-1 Quote Builder</button>
-    <button class="tab-btn" onclick="switchTab('qw3', this)">2. QW3 · Live IRS CPEO Explorer</button>
-    <button class="tab-btn" onclick="switchTab('qw4', this)">3. QW4 · Oregon &amp; State Pain Proof</button>
-    <button class="tab-btn" onclick="switchTab('qw5', this)">4. QW5 · "Uber-Style" Lead-Drop</button>
-    <button class="tab-btn" onclick="switchTab('sync', this)">5. Momentum REST Sync Payload</button>
+    <button class="tab-btn active" onclick="switchTab('plan', this)">1. Data Plan &amp; WC Conversion Triggers</button>
+    <button class="tab-btn" onclick="switchTab('qw3', this)">2. Live IRS CPEO Dataset (67 Brands)</button>
+    <button class="tab-btn" onclick="switchTab('qw4', this)">3. State Healthcare Cost &amp; HPSA Data</button>
+    <button class="tab-btn" onclick="switchTab('sync', this)">4. Momentum CRM Schema &amp; Payload</button>
   </div>
 
-  <!-- ==================== TAB 1: QW1 2-IN-1 QUOTE BUILDER ==================== -->
-  <div id="tab-qw1" class="tab-panel active">
-    <div class="grid-2">
-      <div class="card">
-        <h3>Configure Account &amp; 2-in-1 Bundle Assumptions</h3>
-        <div class="preset-row">
-          <button class="preset-btn active" onclick="loadPreset('Midwest Long-Haul Trucking (120 Drivers)', 120, 180000, 1.32, 14, 575, this)">120-Driver Fleet ($180K WC)</button>
-          <button class="preset-btn" onclick="loadPreset('Pacific NW Industrial Staffing (250 W-2s)', 250, 310000, 1.24, 15, 575, this)">250 Temp Staffing ($310K WC)</button>
-          <button class="preset-btn" onclick="loadPreset('Commercial Framing Contractor (85 Crew)', 85, 145000, 1.28, 13, 575, this)">85-Crew Contractor ($145K WC)</button>
-          <button class="preset-btn" onclick="loadPreset('Regional Multi-State PEO (1,200 WSEs)', 1200, 950000, 1.18, 12, 575, this)">1,200-WSE PEO ($950K WC)</button>
+  <!-- ==================== TAB 1: DATA PLAN & WC CONVERSION TRIGGERS ==================== -->
+  <div id="tab-plan" class="tab-panel active">
+    <div class="arch-wrap">
+      <div class="arch-canvas">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+          <strong style="font-size:13.5px; color:#fff;">Interactive Data Architecture Map <span style="color:#94a3b8; font-weight:500;">(Click any node to inspect inputs, formula &amp; Momentum output)</span></strong>
+          <span class="pill green">4-Layer Data Pipeline</span>
         </div>
+        <div class="arch-lanes">
+          <div>
+            <div class="lane-title">1. Public Data Sources</div>
+            <div class="arch-node selected" onclick="selectNode('form5500', this)">
+              <div class="n-tag">Federal · DOL</div>
+              <div class="n-title">Form 5500 + Sched A</div>
+              <div class="n-sub">50+ lives · Incumbent AOR broker · Plan X-date</div>
+            </div>
+            <div class="arch-node" onclick="selectNode('osha_fmcsa', this)">
+              <div class="n-tag">Federal · Risk</div>
+              <div class="n-title">OSHA 300A &amp; FMCSA</div>
+              <div class="n-sub">DART injury rate · Fleet size · Crash alerts</div>
+            </div>
+            <div class="arch-node" onclick="selectNode('state_wc', this)">
+              <div class="n-tag">State · Bureaus</div>
+              <div class="n-title">State WC + IRS CPEO</div>
+              <div class="n-sub">Exact X-dates · State Fund flags · 122 CPEOs</div>
+            </div>
+            <div class="arch-node" onclick="selectNode('kff_hrsa', this)">
+              <div class="n-tag">Public · Proof</div>
+              <div class="n-title">MEPS-IC &amp; HRSA HPSA</div>
+              <div class="n-sub">OR/WA/AK/WV cost &amp; primary-care gaps</div>
+            </div>
+          </div>
 
-        <div class="field">
-          <label><span>Account / Prospect Name</span></label>
-          <input type="text" id="acctName" value="Midwest Long-Haul Trucking (120 Drivers)" oninput="calcQuote()" />
+          <div>
+            <div class="lane-title">2. Entity &amp; Contact Layer</div>
+            <div class="arch-node l2" onclick="selectNode('entity_res', this)">
+              <div class="n-tag">Graph · Dedupe</div>
+              <div class="n-title">Account ↔ AOR Graph</div>
+              <div class="n-sub">Collapse LLCs &rarr; Brand; link employer to AOR</div>
+            </div>
+            <div class="arch-node l2" onclick="selectNode('niche_filter', this)">
+              <div class="n-tag">AI Classifier</div>
+              <div class="n-title">Niche &amp; Website Gate</div>
+              <div class="n-sub">Keep Trucking/Staffing/Last-Mile; drop P&amp;C noise</div>
+            </div>
+            <div class="arch-node l2" onclick="selectNode('enrichment', this)">
+              <div class="n-tag">Contact Data</div>
+              <div class="n-title">Decision-Maker Enrich</div>
+              <div class="n-sub">VP Risk, CFO, AOR Producer emails + dials</div>
+            </div>
+          </div>
+
+          <div>
+            <div class="lane-title">3. Conversion Engine</div>
+            <div class="arch-node l3" onclick="selectNode('scoring', this)">
+              <div class="n-tag">0–100 Model</div>
+              <div class="n-title">WC Conversion Scorer</div>
+              <div class="n-sub">Size (30) + Niche (20) + Pain (20) + Timing (15)</div>
+            </div>
+            <div class="arch-node l3" onclick="selectNode('xdate_queue', this)">
+              <div class="n-tag">Timing Trigger</div>
+              <div class="n-title">60–150 Day X-Date Queue</div>
+              <div class="n-sub">Auto-fires right before carrier rate hikes</div>
+            </div>
+            <div class="arch-node l3" onclick="selectNode('lead_router', this)">
+              <div class="n-tag">Routing Logic</div>
+              <div class="n-title">Tier A / Lead-Drop Gate</div>
+              <div class="n-sub">AOR Outreach · Whale PEOs · Round-Robin Pool</div>
+            </div>
+          </div>
+
+          <div>
+            <div class="lane-title">4. Momentum &amp; Proof</div>
+            <div class="arch-node l4" onclick="selectNode('momentum_sync', this)">
+              <div class="n-tag">System of Record</div>
+              <div class="n-title">Momentum REST API</div>
+              <div class="n-sub">Zero CRM switch; syncs X-dates, tags &amp; tasks</div>
+            </div>
+            <div class="arch-node l4" onclick="selectNode('attribution', this)">
+              <div class="n-tag">Closed Loop</div>
+              <div class="n-title">"What Converts" Ledger</div>
+              <div class="n-sub">Reply &rarr; Quote &rarr; Bound by Niche &times; Trigger</div>
+            </div>
+          </div>
         </div>
-        <div class="field">
-          <label><span>W-2 Employees Covered</span><strong id="lblEmp">120 lives</strong></label>
-          <input type="range" id="inEmp" min="50" max="1500" step="5" value="120" oninput="calcQuote()" />
-        </div>
-        <div class="field">
-          <label><span>Current Annual Workers' Comp Premium</span><strong id="lblWc">$180,000</strong></label>
-          <input type="range" id="inWc" min="50000" max="1200000" step="5000" value="180000" oninput="calcQuote()" />
-        </div>
-        <div class="field">
-          <label><span>Current Experience Mod (Ex-Mod)</span><strong id="lblMod">1.32</strong></label>
-          <input type="range" id="inMod" min="0.85" max="1.75" step="0.01" value="1.32" oninput="calcQuote()" />
-        </div>
-        <div class="field">
-          <label><span>Wholesale WC Structuring / Loss-Control Savings</span><strong id="lblPct">14%</strong></label>
-          <input type="range" id="inPct" min="6" max="25" step="1" value="14" oninput="calcQuote()" />
-        </div>
-        <div class="field">
-          <label><span>Preventative Care Net Employer Savings / EE / Yr</span><strong id="lblCare">$575 / yr</strong></label>
-          <input type="range" id="inCare" min="400" max="750" step="25" value="575" oninput="calcQuote()" />
-        </div>
-        <button class="btn" style="width:100%; margin-top:6px;" onclick="window.print()">Print / Save 1-Page Client Co-Presentation PDF</button>
       </div>
 
-      <div class="quote-sheet" id="printableQuote">
-        <div class="qs-head">
-          <div>
-            <div style="font-size:10px; color:#34d399; font-weight:700; letter-spacing:0.1em;">PAYGO INSURANCE · INSURED SOLUTIONS · 2-IN-1 CO-PRESENTATION SHEET</div>
-            <div style="font-size:16px; font-weight:800; margin-top:2px;" id="qsTitle">Midwest Long-Haul Trucking (120 Drivers)</div>
-          </div>
-          <div style="background:#059669; color:#fff; font-size:10.5px; font-weight:700; padding:4px 10px; border-radius:999px;">50+ Lives &amp; $50K+ WC Target</div>
+      <div class="inspector" id="archInspector"></div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3>Public Datasets &amp; Exact Signals That Drive WC Conversion</h3>
+        <div class="table-wrap" style="max-height:380px;">
+          <table class="dark">
+            <thead>
+              <tr><th>Data Source</th><th>Conversion Signal Extracted</th><th>Target Niche</th><th>Priority</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>DOL Form 5500 + Schedule A</strong></td>
+                <td>Exact <code>active_participants</code> (&ge;50), plan renewal month (X-date), and <strong>incumbent AOR broker name</strong>.</td>
+                <td>All 50+ W-2 Accounts &amp; AORs</td>
+                <td><span class="pill green">Tier 1</span></td>
+              </tr>
+              <tr>
+                <td><strong>OSHA ITA 300A Logs</strong></td>
+                <td><code>annual_average_employees</code> (&ge;50), <code>NAICS</code> (484*, 5613*, 238*, 492*), and <strong>DART/TCR injury rate</strong> (high Ex-Mod proxy).</td>
+                <td>Trucking · Staffing · Construction</td>
+                <td><span class="pill green">Tier 1</span></td>
+              </tr>
+              <tr>
+                <td><strong>FMCSA SAFER / Census</strong></td>
+                <td>Power units &times; niche WC rate (&ge;20 units &approx; $50K+ WC), <strong>BASIC crash alerts</strong>, and insurance renewal date.</td>
+                <td>Trucking · Last-Mile DSP/ISP</td>
+                <td><span class="pill green">Tier 1</span></td>
+              </tr>
+              <tr>
+                <td><strong>State WC Databases</strong></td>
+                <td>Active WC carrier, <strong>Assigned Risk / State Fund flag</strong> (OR DCBS, FL DWC, TX TDI, NY WCB), and exact policy X-date.</td>
+                <td>High-Mod / Non-Renewals</td>
+                <td><span class="pill blue">Tier 1</span></td>
+              </tr>
+              <tr>
+                <td><strong>IRS CPEO + NAPEO + ASA</strong></td>
+                <td>122 active IRS CPEOs (67 brands live in Tab 2) + ~700 regional PEOs + large industrial staffing firms.</td>
+                <td>Whale PEOs &amp; Staffing</td>
+                <td><span class="pill indigo">Live Now</span></td>
+              </tr>
+              <tr>
+                <td><strong>AHRQ MEPS-IC + HRSA HPSA</strong></td>
+                <td>State/county healthcare cost &amp; primary-care shortage gaps (live in Tab 3) for targeted local proof.</td>
+                <td>OR · WA · AK · WV Wedge</td>
+                <td><span class="pill amber">Live Now</span></td>
+              </tr>
+            </tbody>
+          </table>
         </div>
-        <div class="qs-cards">
-          <div class="qs-mini">
-            <div class="l">Lever 1 · Specialty WC + PayGo</div>
-            <div class="v" id="qsWcSave">$25,200</div>
-            <div style="font-size:11px; color:#475569;" id="qsWcSub">14% WC savings on Ex-Mod 1.32</div>
-          </div>
-          <div class="qs-mini">
-            <div class="l">Lever 2 · Preventative Care</div>
-            <div class="v" id="qsCareSave">$55,200</div>
-            <div style="font-size:11px; color:#475569;" id="qsCareSub">96 enrolled W-2s (80% participation)</div>
-          </div>
-          <div class="qs-mini em">
-            <div class="l">Combined 2-in-1 Employer Impact</div>
-            <div class="v" id="qsTotalSave">$80,400</div>
-            <div style="font-size:11px; color:#065f46; font-weight:700;" id="qsOffsetPct">Offsets 44.7% of total WC spend</div>
-          </div>
+      </div>
+
+      <div class="card">
+        <h3>Transparent 0–100 Account &amp; Broker Scoring Model</h3>
+        <p style="font-size:12.5px; color:var(--muted); margin-bottom:14px;">
+          Every account and incumbent AOR broker is scored before entering Momentum so Eric's team only works high-probability WC renewals.
+        </p>
+
+        <div class="score-row">
+          <div class="score-head"><strong>1. Size &amp; Premium Floor (&ge;50 W-2s / Est. $50K+ WC)</strong><span class="pill green">30 pts</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:30%"></div></div>
         </div>
-        <table class="qs-table">
-          <thead>
-            <tr><th>Comparison Line Item</th><th>Status-Quo Renewal</th><th>PayGo 2-in-1 Bundle</th><th>Net Annual Advantage</th></tr>
-          </thead>
-          <tbody>
-            <tr><td>Annual Workers' Comp Premium</td><td id="tStatusWc">$180,000</td><td id="tNewWc">$154,800</td><td style="color:#047857; font-weight:700;" id="tDiffWc">-$25,200 saved</td></tr>
-            <tr><td>Preventative Care Employer Tax &amp; Claim Offset</td><td>$0 (Not Enrolled)</td><td id="tNewCare">-$55,200 net offset</td><td style="color:#047857; font-weight:700;" id="tDiffCare">-$55,200 saved</td></tr>
-            <tr class="total"><td>Effective Net Employer Risk &amp; Care Outlay</td><td id="tStatusTot">$180,000</td><td id="tNewTot">$99,600</td><td id="tDiffTot">$80,400 / yr Total Savings</td></tr>
-          </tbody>
-        </table>
-        <div class="qs-broker">
-          <div><strong>Wholesale / Partner Economics:</strong> Bundling Preventative Care + PayGo multiplies annual revenue per deal (~2.7x) without servicing extra accounts.</div>
-          <div style="font-size:15px; font-weight:800; color:#b45309; white-space:nowrap; margin-left:12px;" id="qsBrokerVal">$29,232 / yr</div>
+        <div class="score-row">
+          <div class="score-head"><strong>2. Verified Target Niche (NAICS / Agency Book Fit)</strong><span class="pill blue">20 pts</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:20%"></div></div>
+        </div>
+        <div class="score-row">
+          <div class="score-head"><strong>3. Underwriting Pain (High OSHA DART / FMCSA / State Fund)</strong><span class="pill amber">20 pts</span></div>
+          <div class="bar-track"><div class="bar-fill warn" style="width:20%"></div></div>
+        </div>
+        <div class="score-row">
+          <div class="score-head"><strong>4. Renewal Timing (X-Date within 60–150 Days)</strong><span class="pill indigo">15 pts</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:15%"></div></div>
+        </div>
+        <div class="score-row">
+          <div class="score-head"><strong>5. Verified Decision-Maker Contact + Zero Momentum Dup</strong><span class="pill green">15 pts</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:15%"></div></div>
+        </div>
+
+        <div style="margin-top:14px; background:#0b1324; border:1px solid var(--border); border-left:4px solid var(--emerald); border-radius:8px; padding:11px 13px; font-size:12.5px; color:#cbd5e1;">
+          <strong>Routing Rule Inside Momentum:</strong><br/>
+          &bull; <strong>Score &ge; 75 (Tier A):</strong> Immediate AOR outreach or $50K+ Round-Robin Lead-Drop.<br/>
+          &bull; <strong>Score 50–74 (Tier B):</strong> Stored in Momentum X-Date Queue; auto-triggers 120 days before renewal.<br/>
+          &bull; <strong>Score &lt; 50 (Tier C):</strong> Filtered out automatically — zero wasted outreach credits.
         </div>
       </div>
     </div>
   </div>
 
-  <!-- ==================== TAB 2: QW3 LIVE IRS CPEO EXPLORER ==================== -->
+  <!-- ==================== TAB 2: LIVE IRS CPEO DATASET ==================== -->
   <div id="tab-qw3" class="tab-panel">
     <div class="toolbar">
       <input type="text" id="searchInput" placeholder="Search PEO brand, city, or entity name (e.g., ADP, Nextep, Extensis, Justworks)..." oninput="renderTable()" />
@@ -476,7 +565,7 @@
     </div>
   </div>
 
-  <!-- ==================== TAB 3: QW4 STATE HEALTHCARE PAIN ==================== -->
+  <!-- ==================== TAB 3: STATE HEALTHCARE COST & HPSA DATA ==================== -->
   <div id="tab-qw4" class="tab-panel">
     <div class="state-selector" id="stateButtons"></div>
     <div class="grid-2">
@@ -485,57 +574,33 @@
     </div>
   </div>
 
-  <!-- ==================== TAB 4: QW5 UBER-STYLE LEAD-DROP SIMULATOR ==================== -->
-  <div id="tab-qw5" class="tab-panel">
-    <div class="card" style="margin-bottom:16px;">
-      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:10px;">
-        <div>
-          <span class="pill indigo">ERIC'S "UBER-STYLE" FIRST-TO-CLAIM MVP · NO MOBILE APP NEEDED</span>
-          <h3 style="margin-top:6px; margin-bottom:2px;">Drop a Telemarketed $50K+ WC Renewal Lead — Live Atomic Lock &amp; Internal Direct Toggle</h3>
-          <p style="font-size:12.5px; color:var(--muted);">Simulate how telemarketed $50K+ WC renewals (transportation, staffing, construction) broadcast via SMS + Email to vetted Momentum agents — or route 1-click to your internal appointment-setting team.</p>
-        </div>
-        <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <select id="leadPreset" style="background:#0b1324; border:1px solid var(--border); color:#fff; padding:8px 10px; border-radius:6px; font-size:12.5px;">
-            <option value="0">$78,000 WC · Midwest Refrigerated Trucking (68 W-2s · OR/WA)</option>
-            <option value="1">$115,000 WC · Pacific NW Temp Staffing (110 W-2s · OR)</option>
-            <option value="2">$64,000 WC · Commercial Framing Contractor (54 W-2s · WA)</option>
-            <option value="3">$92,000 WC · Amazon DSP Last-Mile Fleet (82 W-2s · AK)</option>
-          </select>
-          <button class="btn indigo" onclick="dropLead('agent_pool')">Broadcast to Agent Pool (SMS/Email)</button>
-          <button class="btn amber" onclick="dropLead('internal_direct')">1-Click Route to Internal Direct</button>
-        </div>
-      </div>
-
-      <div id="activeLeadBanner" style="background:#0b1324; border:1px solid var(--border); border-left:4px solid var(--indigo); border-radius:8px; padding:11px 14px; font-size:13px;">
-        Click <strong>"Broadcast to Agent Pool (SMS/Email)"</strong> above to drop a live $50K+ WC renewal lead to 3 vetted Momentum agents and test the atomic first-to-claim lock.
-      </div>
-
-      <div class="agent-phones" id="agentPhones"></div>
-    </div>
-
-    <div class="card">
-      <h3>Momentum Lead-Drop Assignment &amp; First-Look Quote Ledger</h3>
-      <div class="table-wrap" style="max-height:240px;">
-        <table class="dark">
-          <thead>
-            <tr><th>Timestamp</th><th>Lead Dropped ($50K+ WC)</th><th>Routing Mode</th><th>Owner / Claimed By</th><th>First-Look WC Rule</th><th>Momentum Status</th></tr>
-          </thead>
-          <tbody id="leadLedgerBody">
-            <tr><td colspan="6" style="color:var(--muted); text-align:center; padding:16px;">No leads dropped yet — click Broadcast or Internal Direct above to watch live assignment lock into Momentum.</td></tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-  </div>
-
-  <!-- ==================== TAB 5: MOMENTUM SYNC PAYLOAD ==================== -->
+  <!-- ==================== TAB 4: MOMENTUM SCHEMA & PAYLOAD ==================== -->
   <div id="tab-sync" class="tab-panel">
-    <div class="card">
-      <h3>Momentum (NowCerts) REST API / Webhook Payload Preview</h3>
-      <p style="font-size:13px; color:var(--muted); margin-bottom:12px;">
-        Live unified payload combining Eric's approved Whale PEOs (QW3), selected State Healthcare Proof (QW4), and Round-Robin Lead-Drop claims (QW5) — pushing directly into <strong>Momentum CRM</strong> with zero CRM migration.
-      </p>
-      <pre class="json-box" id="jsonPreview"></pre>
+    <div class="grid-2">
+      <div class="card">
+        <h3>Recommended Momentum (NowCerts) Data Schema</h3>
+        <div class="table-wrap" style="max-height:440px;">
+          <table class="dark">
+            <thead>
+              <tr><th>Momentum Field</th><th>Type</th><th>Populated From</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>x_date_renewal</code></td><td>Date</td><td>State WC Lookup / Form 5500 / FMCSA</td></tr>
+              <tr><td><code>est_wc_premium_usd</code></td><td>Currency</td><td>Fleet units &times; rate / OSHA W-2 model</td></tr>
+              <tr><td><code>w2_employee_count</code></td><td>Integer</td><td>OSHA 300A / Form 5500</td></tr>
+              <tr><td><code>naics_niche</code></td><td>Tag</td><td>Trucking / Staffing / Last-Mile / Construction</td></tr>
+              <tr><td><code>pain_trigger_flag</code></td><td>Enum</td><td>OSHA High-DART / FMCSA Alert / State Fund</td></tr>
+              <tr><td><code>incumbent_aor_agency</code></td><td>String</td><td>Form 5500 Schedule A / Agency Classifier</td></tr>
+              <tr><td><code>conversion_score</code></td><td>0–100</td><td>Weighted Size + Niche + Pain + Timing</td></tr>
+              <tr><td><code>attribution_source</code></td><td>Tag</td><td>Tracks Reply &rarr; Quote &rarr; Bound by Trigger</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Live Momentum REST API Sync Payload Preview</h3>
+        <pre class="json-box" id="jsonPreview"></pre>
+      </div>
     </div>
   </div>
 </div>
@@ -544,35 +609,132 @@
 const DATA = {"reportDate": "8/7/2026", "totalEntities": 122, "totalParentBrands": 67, "parentBrands": [{"rank": 1, "brand": "ADP TotalSource", "irs_entities_count": 18, "hq_city": "Miami", "hq_state": "FL", "states_listed": "FL", "earliest_cpeo_date": "1/1/2017", "tier": "Tier-1 National Whale", "target_titles": "VP of Risk / VP of Benefits / CFO", "outreach_angle": "25-Yr Wholesale WC + Preventative Care Bundle / Insurance Shoptalk Guest Invite", "momentum_status": "Ready for 1-Click Approval", "approved": true}, {"rank": 2, "brand": "Nextep", "irs_entities_count": 7, "hq_city": "Norman", "hq_state": "OK", "states_listed": "OK", "earliest_cpeo_date": "1/1/2017", "tier": "Tier-1 National Whale", "target_titles": "VP of Risk / VP of Benefits / CFO", "outreach_angle": "25-Yr Wholesale WC + Preventative Care Bundle / Insurance Shoptalk Guest Invite", "momentum_status": "Ready for 1-Click Approval", "approved": true}, {"rank": 3, "brand": "ExtensisHR", "irs_entities_count": 6, "hq_city": "Iselin", "hq_state": "NJ", "states_listed": "NJ", "earliest_cpeo_date": "1/1/2017", "tier": "Tier-1 National Whale", "target_titles": "VP of Risk / VP of Benefits / CFO", "outreach_angle": "25-Yr Wholesale WC + Preventative Care Bundle / Insurance Shoptalk Guest Invite", "momentum_status": "Ready for 1-Click Approval", "approved": true}, {"rank": 4, "brand": "Abel HR", "irs_entities_count": 4, "hq_city": "Cranbury", "hq_state": "NJ", "states_listed": "NJ", "earliest_cpeo_date": "10/1/2018", "tier": "Tier-1 National Whale", "target_titles": "VP of Risk / VP of Benefits / CFO", "outreach_angle": "25-Yr Wholesale WC + Preventative Care Bundle / Insurance Shoptalk Guest Invite", "momentum_status": "Ready for 1-Click Approval", "approved": true}, {"rank": 5, "brand": "EMERGENT", "irs_entities_count": 4, "hq_city": "The Woodlands", "hq_state": "TX", "states_listed": "TX", "earliest_cpeo_date": "10/1/2018", "tier": "Tier-1 National Whale", "target_titles": "VP of Risk / VP of Benefits / CFO", "outreach_angle": "25-Yr Wholesale WC + Preventative Care Bundle / Insurance Shoptalk Guest Invite", "momentum_status": "Ready for 1-Click Approval", "approved": true}, {"rank": 6, "brand": "Justworks", "irs_entities_count": 4, "hq_city": "New York", "hq_state": "NY", "states_listed": "NY", "earliest_cpeo_date": "7/1/2025", "tier": "Tier-1 National Whale", "target_titles": "VP of Risk / VP of Benefits / CFO", "outreach_angle": "25-Yr Wholesale WC + Preventative Care Bundle / Insurance Shoptalk Guest Invite", "momentum_status": "Ready for 1-Click Approval", "approved": true}, {"rank": 7, "brand": "DecisionHR", "irs_entities_count": 3, "hq_city": "St. Petersburg", "hq_state": "FL", "states_listed": "FL", "earliest_cpeo_date": "1/1/2017", "tier": "Tier-1 National Whale", "target_titles": "VP of Risk / VP of Benefits / CFO", "outreach_angle": "25-Yr Wholesale WC + Preventative Care Bundle / Insurance Shoptalk Guest Invite", "momentum_status": "Ready for 1-Click Approval", "approved": true}, {"rank": 8, "brand": "Paychex PEO / Oasis", "irs_entities_count": 3, "hq_city": "West Palm Beach", "hq_state": "FL", "states_listed": "FL", "earliest_cpeo_date": "1/1/2017", "tier": "Tier-1 National Whale", "target_titles": "VP of Risk / VP of Benefits / CFO", "outreach_angle": "25-Yr Wholesale WC + Preventative Care Bundle / Insurance Shoptalk Guest Invite", "momentum_status": "Ready for 1-Click Approval", "approved": true}, {"rank": 9, "brand": "PrestigePEO", "irs_entities_count": 3, "hq_city": "Melville", "hq_state": "NY", "states_listed": "NY", "earliest_cpeo_date": "1/1/2017", "tier": "Tier-1 National Whale", "target_titles": "VP of Risk / VP of Benefits / CFO", "outreach_angle": "25-Yr Wholesale WC + Preventative Care Bundle / Insurance Shoptalk Guest Invite", "momentum_status": "Ready for 1-Click Approval", "approved": true}, {"rank": 10, "brand": "Resourcing Edge", "irs_entities_count": 3, "hq_city": "Rockwall", "hq_state": "TX", "states_listed": "TX", "earliest_cpeo_date": "10/1/2017", "tier": "Tier-1 National Whale", "target_titles": "VP of Risk / VP of Benefits / CFO", "outreach_angle": "25-Yr Wholesale WC + Preventative Care Bundle / Insurance Shoptalk Guest Invite", "momentum_status": "Ready for 1-Click Approval", "approved": true}, {"rank": 11, "brand": "SWBC Professional Employer Services", "irs_entities_count": 3, "hq_city": "Bulverde", "hq_state": "TX", "states_listed": "TX", "earliest_cpeo_date": "1/1/2017", "tier": "Tier-1 National Whale", "target_titles": "VP of Risk / VP of Benefits / CFO", "outreach_angle": "25-Yr Wholesale WC + Preventative Care Bundle / Insurance Shoptalk Guest Invite", "momentum_status": "Ready for 1-Click Approval", "approved": false}, {"rank": 12, "brand": "Advantage Personnel Resources", "irs_entities_count": 2, "hq_city": "Melville", "hq_state": "NY", "states_listed": "NY", "earliest_cpeo_date": "1/1/2025", "tier": "Tier-2 Regional/Multi-State CPEO", "target_titles": "VP of Risk / VP of Benefits / CFO", "outreach_angle": "25-Yr Wholesale WC + Preventative Care Bundle / Insurance Shoptalk Guest Invite", "momentum_status": "Ready for 1-Click Approval", "approved": false}, {"rank": 13, "brand": "Alcott HR Group", "irs_entities_count": 2, "hq_city": "Farmingdale", "hq_state": "NY", "states_listed": "NY", "earliest_cpeo_date": "4/1/2019", "tier": "Tier-2 Regional/Multi-State CPEO", "target_titles": "VP of Risk / VP of Benefits / CFO", "outreach_angle": "25-Yr Wholesale WC + Preventative Care Bundle / Insurance Shoptalk Guest Invite", "momentum_status": "Ready for 1-Click Approval", "approved": false}, {"rank": 14, "brand": "American One Source", "irs_entities_count": 2, "hq_city": "Waco", "hq_state": "TX", "states_listed": "TX", "earliest_cpeo_date": "10/1/2021", "tier": "Tier-2 Regional/Multi-State CPEO", "target_titles": "VP of Risk / VP of Benefits / CFO", "outreach_angle": "25-Yr Wholesale WC + Preventative Care Bundle / Insurance Shoptalk Guest Invite", "momentum_status": "Ready for 1-Click Approval", "approved": false}, {"rank": 15, "brand": "Avalon HR", "irs_entities_count": 2, "hq_city": "Pensacola", "hq_state": "FL", "states_listed": "AL, FL", "earliest_cpeo_date": "1/1/2017", "tier": "Tier-2 Regional/Multi-State CPEO", "target_titles": "VP of Risk / VP of Benefits / CFO", "outreach_angle": "25-Yr Wholesale WC + Preventative Care Bundle / Insurance Shoptalk Guest Invite", "momentum_status": "Ready for 1-Click Approval", "approved": false}, {"rank": 16, "brand": "Choice Employer Solutions", "irs_entities_count": 2, "hq_city": "Tampa", "hq_state": "FL", "states_listed": "FL", "earliest_cpeo_date": "1/1/2017", "tier": "Tier-2 Regional/Multi-State CPEO", "target_titles": "VP of Risk / VP of Benefits / CFO", "outreach_angle": "25-Yr Wholesale WC + Preventative Care Bundle / Insurance Shoptalk Guest Invite", "momentum_status": "Ready for 1-Click Approval", "approved": false}, {"rank": 17, "brand": "Insperity", "irs_entities_count": 2, "hq_city": "Kingwood", "hq_state": "TX", "states_listed": "TX", "earliest_cpeo_date": "1/1/2026", "tier": "Tier-2 Regional/Multi-State CPEO", "target_titles": "VP of Risk / VP of Benefits / CFO", "outreach_angle": "25-Yr Wholesale WC + Preventative Care Bundle / Insurance Shoptalk Guest Invite", "momentum_status": "Ready for 1-Click Approval", "approved": false}, {"rank": 18, "brand": "Stafflink Outsourcing", "irs_entities_count": 2, "hq_city": "Melville", "hq_state": "NY", "states_listed": "NY", "earliest_cpeo_date": "1/1/2025", "tier": "Tier-2 Regional/Multi-State CPEO", "target_titles": "VP of Risk / VP of Benefits / CFO", "outreach_angle": "25-Yr Wholesale WC + Preventative Care Bundle / Insurance Shoptalk Guest Invite", "momentum_status": "Ready for 1-Click Approval", "approved": false}, {"rank": 19, "brand": "Syndeo", "irs_entities_count": 2, "hq_city": "Wichita", "hq_state": "KS", "states_listed": "KS", "earliest_cpeo_date": "4/1/2023", "tier": "Tier-2 Regional/Multi-State CPEO", "target_titles": "VP of Risk / VP of Benefits / CFO", "outreach_angle": "25-Yr Wholesale WC + Preventative Care Bundle / Insurance Shoptalk Guest Invite", "momentum_status": "Ready for 1-Click Approval", "approved": false}, {"rank": 20, "brand": "Alabama Staff", "irs_entities_count": 1, "hq_city": "Birmingham", "hq_state": "AL", "states_listed": "AL", "earliest_cpeo_date": "7/1/2020", "tier": "Tier-2 Regional/Multi-State CPEO", "target_titles": "VP of Risk / VP of Benefits / CFO", "outreach_angle": "25-Yr Wholesale WC + Preventative Care Bundle / Insurance Shoptalk Guest Invite", "momentum_status": "Ready for 1-Click Approval", "approved": false}, {"rank": 21, "brand": "Amplify PEO", "irs_entities_count": 1, "hq_city": "Northbrook", "hq_state": "IL", "states_listed": "IL", "earliest_cpeo_date": "1/1/2025", "tier": "Tier-2 Regional/Multi-State CPEO", "target_titles": "VP of Risk / VP of Benefits / CFO", "outreach_angle": "25-Yr Wholesale WC + Preventative Care Bundle / Insurance Shoptalk Guest Invite", "momentum_status": "Ready for 1-Click Approval", "approved": false}, {"rank": 22, "brand": "Armhr", "irs_entities_count": 1, "hq_city": "East Syracuse", "hq_state": "NY", "states_listed": "NY", "earliest_cpeo_date": "4/1/2020", "tier": "Tier-2 Regional/Multi-State CPEO", "target_titles": "VP of Risk / VP of Benefits / CFO", "outreach_angle": "25-Yr Wholesale WC + Preventative Care Bundle / Insurance Shoptalk Guest Invite", "momentum_status": "Ready for 1-Click Approval", "approved": false}, {"rank": 23, "brand": "Aspen HR PEO", "irs_entities_count": 1, "hq_city": "Boston", "hq_state": "MA", "states_listed": "MA", "earliest_cpeo_date": "7/1/2025", "tier": "Tier-2 Regional/Multi-State CPEO", "target_titles": "VP of Risk / VP of Benefits / CFO", "outreach_angle": "25-Yr Wholesale WC + Preventative Care Bundle / Insurance Shoptalk Guest Invite", "momentum_status": "Ready for 1-Click Approval", "approved": false}, {"rank": 24, "brand": "Axcet HR Solutions", "irs_entities_count": 1, "hq_city": "Overland Park", "hq_state": "KS", "states_listed": "KS", "earliest_cpeo_date": "1/1/2017", "tier": "Tier-2 Regional/Multi-State CPEO", "target_titles": "VP of Risk / VP of Benefits / CFO", "outreach_angle": "25-Yr Wholesale WC + Preventative Care Bundle / Insurance Shoptalk Guest Invite", "momentum_status": "Ready for 1-Click Approval", "approved": false}, {"rank": 25, "brand": "C2Essentials", "irs_entities_count": 1, "hq_city": "Leesburg", "hq_state": "VA", "states_listed": "VA", "earliest_cpeo_date": "1/1/2026", "tier": "Tier-2 Regional/Multi-State CPEO", "target_titles": "VP of Risk / VP of Benefits / CFO", "outreach_angle": "25-Yr Wholesale WC + Preventative Care Bundle / Insurance Shoptalk Guest Invite", "momentum_status": "Ready for 1-Click Approval", "approved": false}, {"rank": 26, "brand": "CLEAR PEO", "irs_entities_count": 1, "hq_city": "Newtown", "hq_state": "PA", "states_listed": "PA", "earliest_cpeo_date": "7/1/2024", "tier": "Tier-2 Regional/Multi-State CPEO", "target_titles": "VP of Risk / VP of Benefits / CFO", "outreach_angle": "25-Yr Wholesale WC + Preventative Care Bundle / Insurance Shoptalk Guest Invite", "momentum_status": "Ready for 1-Click Approval", "approved": false}, {"rank": 27, "brand": "CoAdvantage", "irs_entities_count": 1, "hq_city": "Bradenton", "hq_state": "FL", "states_listed": "FL", "earliest_cpeo_date": "7/1/2026", "tier": "Tier-2 Regional/Multi-State CPEO", "target_titles": "VP of Risk / VP of Benefits / CFO", "outreach_angle": "25-Yr Wholesale WC + Preventative Care Bundle / Insurance Shoptalk Guest Invite", "momentum_status": "Ready for 1-Click Approval", "approved": false}, {"rank": 28, "brand": "Concurrent HRO", "irs_entities_count": 1, "hq_city": "Broomfield", "hq_state": "CO", "states_listed": "CO", "earliest_cpeo_date": "10/1/2023", "tier": "Tier-2 Regional/Multi-State CPEO", "target_titles": "VP of Risk / VP of Benefits / CFO", "outreach_angle": "25-Yr Wholesale WC + Preventative Care Bundle / Insurance Shoptalk Guest Invite", "momentum_status": "Ready for 1-Click Approval", "approved": false}, {"rank": 29, "brand": "Engage PEO", "irs_entities_count": 1, "hq_city": "Tampa", "hq_state": "FL", "states_listed": "FL", "earliest_cpeo_date": "1/1/2017", "tier": "Tier-2 Regional/Multi-State CPEO", "target_titles": "VP of Risk / VP of Benefits / CFO", "outreach_angle": "25-Yr Wholesale WC + Preventative Care Bundle / Insurance Shoptalk Guest Invite", "momentum_status": "Ready for 1-Click Approval", "approved": false}, {"rank": 30, "brand": "Erigo", "irs_entities_count": 1, "hq_city": "Ft. Mitchell", "hq_state": "KY", "states_listed": "KY", "earliest_cpeo_date": "1/1/2017", "tier": "Tier-2 Regional/Multi-State CPEO", "target_titles": "VP of Risk / VP of Benefits / CFO", "outreach_angle": "25-Yr Wholesale WC + Preventative Care Bundle / Insurance Shoptalk Guest Invite", "momentum_status": "Ready for 1-Click Approval", "approved": false}, {"rank": 31, "brand": "G & H Services", "irs_entities_count": 1, "hq_city": "Leola", "hq_state": "PA", "states_listed": "PA", "earliest_cpeo_date": "1/1/2026", "tier": "Tier-2 Regional/Multi-State CPEO", "target_titles": "VP of Risk / VP of Benefits / CFO", "outreach_angle": "25-Yr Wholesale WC + Preventative Care Bundle / Insurance Shoptalk Guest Invite", "momentum_status": "Ready for 1-Click Approval", "approved": false}, {"rank": 32, "brand": "G&A Partners", "irs_entities_count": 1, "hq_city": "Houston", "hq_state": "TX", "states_listed": "TX", "earliest_cpeo_date": "10/1/2020", "tier": "Tier-2 Regional/Multi-State CPEO", "target_titles": "VP of Risk / VP of Benefits / CFO", "outreach_angle": "25-Yr Wholesale WC + Preventative Care Bundle / Insurance Shoptalk Guest Invite", "momentum_status": "Ready for 1-Click Approval", "approved": false}, {"rank": 33, "brand": "Genesis HR Solutions", "irs_entities_count": 1, "hq_city": "Burlington", "hq_state": "MA", "states_listed": "MA", "earliest_cpeo_date": "1/1/2017", "tier": "Tier-2 Regional/Multi-State CPEO", "target_titles": "VP of Risk / VP of Benefits / CFO", "outreach_angle": "25-Yr Wholesale WC + Preventative Care Bundle / Insurance Shoptalk Guest Invite", "momentum_status": "Ready for 1-Click Approval", "approved": false}, {"rank": 34, "brand": "Group Management Services (GMS)", "irs_entities_count": 1, "hq_city": "Richfield", "hq_state": "OH", "states_listed": "OH", "earliest_cpeo_date": "1/1/2018", "tier": "Tier-2 Regional/Multi-State CPEO", "target_titles": "VP of Risk / VP of Benefits / CFO", "outreach_angle": "25-Yr Wholesale WC + Preventative Care Bundle / Insurance Shoptalk Guest Invite", "momentum_status": "Ready for 1-Click Approval", "approved": false}, {"rank": 35, "brand": "HAWAII EMPLOYEE LEASING PROFESSIONALS LLC 75-5591 PALANI ROAD SUITE", "irs_entities_count": 1, "hq_city": "Kailua Kona", "hq_state": "HI", "states_listed": "HI", "earliest_cpeo_date": "1/1/2018", "tier": "Tier-2 Regional/Multi-State CPEO", "target_titles": "VP of Risk / VP of Benefits / CFO", "outreach_angle": "25-Yr Wholesale WC + Preventative Care Bundle / Insurance Shoptalk Guest Invite", "momentum_status": "Ready for 1-Click Approval", "approved": false}, {"rank": 36, "brand": "HR Hawaii Inc 75-5591 Palani Road Suite", "irs_entities_count": 1, "hq_city": "Kailua-Kona", "hq_state": "HI", "states_listed": "HI", "earliest_cpeo_date": "1/1/2020", "tier": "Tier-2 Regional/Multi-State CPEO", "target_titles": "VP of Risk / VP of Benefits / CFO", "outreach_angle": "25-Yr Wholesale WC + Preventative Care Bundle / Insurance Shoptalk Guest Invite", "momentum_status": "Ready for 1-Click Approval", "approved": false}, {"rank": 37, "brand": "HR Resourcing", "irs_entities_count": 1, "hq_city": "Englewood", "hq_state": "CO", "states_listed": "CO", "earliest_cpeo_date": "1/1/2017", "tier": "Tier-2 Regional/Multi-State CPEO", "target_titles": "VP of Risk / VP of Benefits / CFO", "outreach_angle": "25-Yr Wholesale WC + Preventative Care Bundle / Insurance Shoptalk Guest Invite", "momentum_status": "Ready for 1-Click Approval", "approved": false}, {"rank": 38, "brand": "HR Service Group", "irs_entities_count": 1, "hq_city": "Columbia", "hq_state": "MD", "states_listed": "MD", "earliest_cpeo_date": "7/1/2020", "tier": "Tier-2 Regional/Multi-State CPEO", "target_titles": "VP of Risk / VP of Benefits / CFO", "outreach_angle": "25-Yr Wholesale WC + Preventative Care Bundle / Insurance Shoptalk Guest Invite", "momentum_status": "Ready for 1-Click Approval", "approved": false}, {"rank": 39, "brand": "INTELLIPRO SERVICE", "irs_entities_count": 1, "hq_city": "San Jose", "hq_state": "CA", "states_listed": "CA", "earliest_cpeo_date": "7/1/2023", "tier": "Tier-2 Regional/Multi-State CPEO", "target_titles": "VP of Risk / VP of Benefits / CFO", "outreach_angle": "25-Yr Wholesale WC + Preventative Care Bundle / Insurance Shoptalk Guest Invite", "momentum_status": "Ready for 1-Click Approval", "approved": false}, {"rank": 40, "brand": "InTandem Human Resources", "irs_entities_count": 1, "hq_city": "Denver", "hq_state": "CO", "states_listed": "CO", "earliest_cpeo_date": "1/1/2017", "tier": "Tier-2 Regional/Multi-State CPEO", "target_titles": "VP of Risk / VP of Benefits / CFO", "outreach_angle": "25-Yr Wholesale WC + Preventative Care Bundle / Insurance Shoptalk Guest Invite", "momentum_status": "Ready for 1-Click Approval", "approved": false}, {"rank": 41, "brand": "Infiniti HR", "irs_entities_count": 1, "hq_city": "Burtonsville", "hq_state": "MD", "states_listed": "MD", "earliest_cpeo_date": "10/1/2018", "tier": "Tier-2 Regional/Multi-State CPEO", "target_titles": "VP of Risk / VP of Benefits / CFO", "outreach_angle": "25-Yr Wholesale WC + Preventative Care Bundle / Insurance Shoptalk Guest Invite", "momentum_status": "Ready for 1-Click Approval", "approved": false}, {"rank": 42, "brand": "LBMC Employment Partners", "irs_entities_count": 1, "hq_city": "Brentwood", "hq_state": "TN", "states_listed": "TN", "earliest_cpeo_date": "1/1/2017", "tier": "Tier-2 Regional/Multi-State CPEO", "target_titles": "VP of Risk / VP of Benefits / CFO", "outreach_angle": "25-Yr Wholesale WC + Preventative Care Bundle / Insurance Shoptalk Guest Invite", "momentum_status": "Ready for 1-Click Approval", "approved": false}, {"rank": 43, "brand": "LandrumHR", "irs_entities_count": 1, "hq_city": "Pensacola", "hq_state": "FL", "states_listed": "FL", "earliest_cpeo_date": "1/1/2017", "tier": "Tier-2 Regional/Multi-State CPEO", "target_titles": "VP of Risk / VP of Benefits / CFO", "outreach_angle": "25-Yr Wholesale WC + Preventative Care Bundle / Insurance Shoptalk Guest Invite", "momentum_status": "Ready for 1-Click Approval", "approved": false}, {"rank": 44, "brand": "Lever1", "irs_entities_count": 1, "hq_city": "Overland Park", "hq_state": "KS", "states_listed": "KS", "earliest_cpeo_date": "4/1/2022", "tier": "Tier-2 Regional/Multi-State CPEO", "target_titles": "VP of Risk / VP of Benefits / CFO", "outreach_angle": "25-Yr Wholesale WC + Preventative Care Bundle / Insurance Shoptalk Guest Invite", "momentum_status": "Ready for 1-Click Approval", "approved": false}, {"rank": 45, "brand": "OnePoint HRO", "irs_entities_count": 1, "hq_city": "Englewood", "hq_state": "CO", "states_listed": "CO", "earliest_cpeo_date": "1/1/2017", "tier": "Tier-2 Regional/Multi-State CPEO", "target_titles": "VP of Risk / VP of Benefits / CFO", "outreach_angle": "25-Yr Wholesale WC + Preventative Care Bundle / Insurance Shoptalk Guest Invite", "momentum_status": "Ready for 1-Click Approval", "approved": false}, {"rank": 46, "brand": "Optimum Employer Solutions", "irs_entities_count": 1, "hq_city": "Santa Ana", "hq_state": "CA", "states_listed": "CA", "earliest_cpeo_date": "4/1/2022", "tier": "Tier-2 Regional/Multi-State CPEO", "target_titles": "VP of Risk / VP of Benefits / CFO", "outreach_angle": "25-Yr Wholesale WC + Preventative Care Bundle / Insurance Shoptalk Guest Invite", "momentum_status": "Ready for 1-Click Approval", "approved": false}, {"rank": 47, "brand": "Pathgoal Employer Services", "irs_entities_count": 1, "hq_city": "Melville", "hq_state": "NY", "states_listed": "NY", "earliest_cpeo_date": "1/1/2025", "tier": "Tier-2 Regional/Multi-State CPEO", "target_titles": "VP of Risk / VP of Benefits / CFO", "outreach_angle": "25-Yr Wholesale WC + Preventative Care Bundle / Insurance Shoptalk Guest Invite", "momentum_status": "Ready for 1-Click Approval", "approved": false}, {"rank": 48, "brand": "Professional Employer Resources", "irs_entities_count": 1, "hq_city": "Maitland", "hq_state": "FL", "states_listed": "FL", "earliest_cpeo_date": "1/1/2020", "tier": "Tier-2 Regional/Multi-State CPEO", "target_titles": "VP of Risk / VP of Benefits / CFO", "outreach_angle": "25-Yr Wholesale WC + Preventative Care Bundle / Insurance Shoptalk Guest Invite", "momentum_status": "Ready for 1-Click Approval", "approved": false}, {"rank": 49, "brand": "Propel PEO", "irs_entities_count": 1, "hq_city": "Greenville", "hq_state": "SC", "states_listed": "SC", "earliest_cpeo_date": "1/1/2017", "tier": "Tier-2 Regional/Multi-State CPEO", "target_titles": "VP of Risk / VP of Benefits / CFO", "outreach_angle": "25-Yr Wholesale WC + Preventative Care Bundle / Insurance Shoptalk Guest Invite", "momentum_status": "Ready for 1-Click Approval", "approved": false}, {"rank": 50, "brand": "Questco", "irs_entities_count": 1, "hq_city": "The Woodlands", "hq_state": "TX", "states_listed": "TX", "earliest_cpeo_date": "10/1/2018", "tier": "Tier-2 Regional/Multi-State CPEO", "target_titles": "VP of Risk / VP of Benefits / CFO", "outreach_angle": "25-Yr Wholesale WC + Preventative Care Bundle / Insurance Shoptalk Guest Invite", "momentum_status": "Ready for 1-Click Approval", "approved": false}, {"rank": 51, "brand": "S2 HR Solutions 1A", "irs_entities_count": 1, "hq_city": "Tampa", "hq_state": "FL", "states_listed": "FL", "earliest_cpeo_date": "1/1/2017", "tier": "Tier-2 Regional/Multi-State CPEO", "target_titles": "VP of Risk / VP of Benefits / CFO", "outreach_angle": "25-Yr Wholesale WC + Preventative Care Bundle / Insurance Shoptalk Guest Invite", "momentum_status": "Ready for 1-Click Approval", "approved": false}, {"rank": 52, "brand": "S2 HR Solutions 1B", "irs_entities_count": 1, "hq_city": "Tampa", "hq_state": "FL", "states_listed": "FL", "earliest_cpeo_date": "1/1/2017", "tier": "Tier-2 Regional/Multi-State CPEO", "target_titles": "VP of Risk / VP of Benefits / CFO", "outreach_angle": "25-Yr Wholesale WC + Preventative Care Bundle / Insurance Shoptalk Guest Invite", "momentum_status": "Ready for 1-Click Approval", "approved": false}, {"rank": 53, "brand": "S2 HR Solutions 1C", "irs_entities_count": 1, "hq_city": "Tampa", "hq_state": "FL", "states_listed": "FL", "earliest_cpeo_date": "1/1/2017", "tier": "Tier-2 Regional/Multi-State CPEO", "target_titles": "VP of Risk / VP of Benefits / CFO", "outreach_angle": "25-Yr Wholesale WC + Preventative Care Bundle / Insurance Shoptalk Guest Invite", "momentum_status": "Ready for 1-Click Approval", "approved": false}, {"rank": 54, "brand": "S2 HR Solutions 1D", "irs_entities_count": 1, "hq_city": "Tampa", "hq_state": "FL", "states_listed": "FL", "earliest_cpeo_date": "1/1/2017", "tier": "Tier-2 Regional/Multi-State CPEO", "target_titles": "VP of Risk / VP of Benefits / CFO", "outreach_angle": "25-Yr Wholesale WC + Preventative Care Bundle / Insurance Shoptalk Guest Invite", "momentum_status": "Ready for 1-Click Approval", "approved": false}, {"rank": 55, "brand": "S2 HR Solutions 2A", "irs_entities_count": 1, "hq_city": "Tampa", "hq_state": "FL", "states_listed": "FL", "earliest_cpeo_date": "7/1/2021", "tier": "Tier-2 Regional/Multi-State CPEO", "target_titles": "VP of Risk / VP of Benefits / CFO", "outreach_angle": "25-Yr Wholesale WC + Preventative Care Bundle / Insurance Shoptalk Guest Invite", "momentum_status": "Ready for 1-Click Approval", "approved": false}, {"rank": 56, "brand": "S2 HR Solutions 2B", "irs_entities_count": 1, "hq_city": "Tampa", "hq_state": "FL", "states_listed": "FL", "earliest_cpeo_date": "7/1/2021", "tier": "Tier-2 Regional/Multi-State CPEO", "target_titles": "VP of Risk / VP of Benefits / CFO", "outreach_angle": "25-Yr Wholesale WC + Preventative Care Bundle / Insurance Shoptalk Guest Invite", "momentum_status": "Ready for 1-Click Approval", "approved": false}, {"rank": 57, "brand": "S2 HR Solutions 2C", "irs_entities_count": 1, "hq_city": "Tampa", "hq_state": "FL", "states_listed": "FL", "earliest_cpeo_date": "7/1/2021", "tier": "Tier-2 Regional/Multi-State CPEO", "target_titles": "VP of Risk / VP of Benefits / CFO", "outreach_angle": "25-Yr Wholesale WC + Preventative Care Bundle / Insurance Shoptalk Guest Invite", "momentum_status": "Ready for 1-Click Approval", "approved": false}, {"rank": 58, "brand": "S2 HR Solutions 2D", "irs_entities_count": 1, "hq_city": "Tampa", "hq_state": "FL", "states_listed": "FL", "earliest_cpeo_date": "1/1/2017", "tier": "Tier-2 Regional/Multi-State CPEO", "target_titles": "VP of Risk / VP of Benefits / CFO", "outreach_angle": "25-Yr Wholesale WC + Preventative Care Bundle / Insurance Shoptalk Guest Invite", "momentum_status": "Ready for 1-Click Approval", "approved": false}, {"rank": 59, "brand": "S2 HR Solutions Group 1", "irs_entities_count": 1, "hq_city": "Clearwater", "hq_state": "FL", "states_listed": "FL", "earliest_cpeo_date": "1/1/2017", "tier": "Tier-2 Regional/Multi-State CPEO", "target_titles": "VP of Risk / VP of Benefits / CFO", "outreach_angle": "25-Yr Wholesale WC + Preventative Care Bundle / Insurance Shoptalk Guest Invite", "momentum_status": "Ready for 1-Click Approval", "approved": false}, {"rank": 60, "brand": "Sequoia One", "irs_entities_count": 1, "hq_city": "Tempe", "hq_state": "AZ", "states_listed": "AZ", "earliest_cpeo_date": "1/1/2018", "tier": "Tier-2 Regional/Multi-State CPEO", "target_titles": "VP of Risk / VP of Benefits / CFO", "outreach_angle": "25-Yr Wholesale WC + Preventative Care Bundle / Insurance Shoptalk Guest Invite", "momentum_status": "Ready for 1-Click Approval", "approved": false}, {"rank": 61, "brand": "Staff Management", "irs_entities_count": 1, "hq_city": "Rockford", "hq_state": "IL", "states_listed": "IL", "earliest_cpeo_date": "1/1/2017", "tier": "Tier-2 Regional/Multi-State CPEO", "target_titles": "VP of Risk / VP of Benefits / CFO", "outreach_angle": "25-Yr Wholesale WC + Preventative Care Bundle / Insurance Shoptalk Guest Invite", "momentum_status": "Ready for 1-Click Approval", "approved": false}, {"rank": 62, "brand": "TRANSCOMP", "irs_entities_count": 1, "hq_city": "Waco", "hq_state": "TX", "states_listed": "TX", "earliest_cpeo_date": "10/1/2021", "tier": "Tier-2 Regional/Multi-State CPEO", "target_titles": "VP of Risk / VP of Benefits / CFO", "outreach_angle": "25-Yr Wholesale WC + Preventative Care Bundle / Insurance Shoptalk Guest Invite", "momentum_status": "Ready for 1-Click Approval", "approved": false}, {"rank": 63, "brand": "TRANSPORT TAX CONSULTING", "irs_entities_count": 1, "hq_city": "The Woodlands", "hq_state": "TX", "states_listed": "TX", "earliest_cpeo_date": "4/1/2021", "tier": "Tier-2 Regional/Multi-State CPEO", "target_titles": "VP of Risk / VP of Benefits / CFO", "outreach_angle": "25-Yr Wholesale WC + Preventative Care Bundle / Insurance Shoptalk Guest Invite", "momentum_status": "Ready for 1-Click Approval", "approved": false}, {"rank": 64, "brand": "The Employer Advantage", "irs_entities_count": 1, "hq_city": "Joplin", "hq_state": "MO", "states_listed": "MO", "earliest_cpeo_date": "1/1/2018", "tier": "Tier-2 Regional/Multi-State CPEO", "target_titles": "VP of Risk / VP of Benefits / CFO", "outreach_angle": "25-Yr Wholesale WC + Preventative Care Bundle / Insurance Shoptalk Guest Invite", "momentum_status": "Ready for 1-Click Approval", "approved": false}, {"rank": 65, "brand": "The Labor Source", "irs_entities_count": 1, "hq_city": "Orlando", "hq_state": "FL", "states_listed": "FL", "earliest_cpeo_date": "7/1/2021", "tier": "Tier-2 Regional/Multi-State CPEO", "target_titles": "VP of Risk / VP of Benefits / CFO", "outreach_angle": "25-Yr Wholesale WC + Preventative Care Bundle / Insurance Shoptalk Guest Invite", "momentum_status": "Ready for 1-Click Approval", "approved": false}, {"rank": 66, "brand": "TriNet", "irs_entities_count": 1, "hq_city": "Dublin", "hq_state": "CA", "states_listed": "CA", "earliest_cpeo_date": "7/1/2018", "tier": "Tier-2 Regional/Multi-State CPEO", "target_titles": "VP of Risk / VP of Benefits / CFO", "outreach_angle": "25-Yr Wholesale WC + Preventative Care Bundle / Insurance Shoptalk Guest Invite", "momentum_status": "Ready for 1-Click Approval", "approved": false}, {"rank": 67, "brand": "WorkSmart Systems", "irs_entities_count": 1, "hq_city": "Indianapolis", "hq_state": "IN", "states_listed": "IN", "earliest_cpeo_date": "1/1/2019", "tier": "Tier-2 Regional/Multi-State CPEO", "target_titles": "VP of Risk / VP of Benefits / CFO", "outreach_angle": "25-Yr Wholesale WC + Preventative Care Bundle / Insurance Shoptalk Guest Invite", "momentum_status": "Ready for 1-Click Approval", "approved": false}], "allEntities": [{"id": "CPEO-001", "entity_name": "ADP TotalSource CO XXI, Inc.", "parent_brand": "ADP TotalSource", "street": "10200 Sunset Drive", "city": "Miami", "state": "FL", "zip": "33173", "effective_date": "1/1/2017", "report_date": "8/7/2026", "source": "IRS Official Active CPEO List (irs.gov)", "target_titles": "VP of Risk / VP of Benefits / CFO", "whale_gate": "1-Click Approval Pending"}, {"id": "CPEO-002", "entity_name": "ADP TotalSource CO XXII, Inc.", "parent_brand": "ADP TotalSource", "street": "10200 Sunset Drive", "city": "Miami", "state": "FL", "zip": "33173", "effective_date": "1/1/2017", "report_date": "8/7/2026", "source": "IRS Official Active CPEO List (irs.gov)", "target_titles": "VP of Risk / VP of Benefits / CFO", "whale_gate": "1-Click Approval Pending"}, {"id": "CPEO-003", "entity_name": "ADP TotalSource DE IV, Inc.", "parent_brand": "ADP TotalSource", "street": "10200 Sunset Drive", "city": "Miami", "state": "FL", "zip": "33173", "effective_date": "1/1/2017", "report_date": "8/7/2026", "source": "IRS Official Active CPEO List (irs.gov)", "target_titles": "VP of Risk / VP of Benefits / CFO", "whale_gate": "1-Click Approval Pending"}, {"id": "CPEO-004", "entity_name": "ADP TotalSource FL XI, Inc.", "parent_brand": "ADP TotalSource", "street": "10200 Sunset Drive", "city": "Miami", "state": "FL", "zip": "33173", "effective_date": "1/1/2017", "report_date": "8/7/2026", "source": "IRS Official Active CPEO List (irs.gov)", "target_titles": "VP of Risk / VP of Benefits / CFO", "whale_gate": "1-Click Approval Pending"}, {"id": "CPEO-005", "entity_name": "ADP TotalSource FL XIX, Inc.", "parent_brand": "ADP TotalSource", "street": "10200 Sunset Drive", "city": "Miami", "state": "FL", "zip": "33173", "effective_date": "1/1/2017", "report_date": "8/7/2026", "source": "IRS Official Active CPEO List (irs.gov)", "target_titles": "VP of Risk / VP of Benefits / CFO", "whale_gate": "1-Click Approval Pending"}, {"id": "CPEO-006", "entity_name": "ADP TotalSource FL XVI, Inc.", "parent_brand": "ADP TotalSource", "street": "10200 Sunset Drive", "city": "Miami", "state": "FL", "zip": "33173", "effective_date": "1/1/2017", "report_date": "8/7/2026", "source": "IRS Official Active CPEO List (irs.gov)", "target_titles": "VP of Risk / VP of Benefits / CFO", "whale_gate": "1-Click Approval Pending"}, {"id": "CPEO-007", "entity_name": "ADP TotalSource FL XVII, Inc.", "parent_brand": "ADP TotalSource", "street": "10200 Sunset Drive", "city": "Miami", "state": "FL", "zip": "33173", "effective_date": "1/1/2017", "report_date": "8/7/2026", "source": "IRS Official Active CPEO List (irs.gov)", "target_titles": "VP of Risk / VP of Benefits / CFO", "whale_gate": "1-Click Approval Pending"}, {"id": "CPEO-008", "entity_name": "ADP TotalSource FL XVIII, Inc.", "parent_brand": "ADP TotalSource", "street": "10200 Sunset Drive", "city": "Miami", "state": "FL", "zip": "33173", "effective_date": "1/1/2017", "report_date": "8/7/2026", "source": "IRS Official Active CPEO List (irs.gov)", "target_titles": "VP of Risk / VP of Benefits / CFO", "whale_gate": "1-Click Approval Pending"}, {"id": "CPEO-009", "entity_name": "ADP TotalSource FL XXIX, Inc.", "parent_brand": "ADP TotalSource", "street": "10200 Sunset Drive", "city": "Miami", "state": "FL", "zip": "33173", "effective_date": "1/1/2017", "report_date": "8/7/2026", "source": "IRS Official Active CPEO List (irs.gov)", "target_titles": "VP of Risk / VP of Benefits / CFO", "whale_gate": "1-Click Approval Pending"}, {"id": "CPEO-010", "entity_name": "ADP TotalSource I, Inc.", "parent_brand": "ADP TotalSource", "street": "10200 Sunset Drive Attn: Legal Department", "city": "Miami", "state": "FL", "zip": "33173", "effective_date": "1/1/2017", "report_date": "8/7/2026", "source": "IRS Official Active CPEO List (irs.gov)", "target_titles": "VP of Risk / VP of Benefits / CFO", "whale_gate": "1-Click Approval Pending"}, {"id": "CPEO-011", "entity_name": "ADP TotalSource II, Inc.", "parent_brand": "ADP TotalSource", "street": "10200 Sunset Drive", "city": "Miami", "state": "FL", "zip": "33173", "effective_date": "1/1/2017", "report_date": "8/7/2026", "source": "IRS Official Active CPEO List (irs.gov)", "target_titles": "VP of Risk / VP of Benefits / CFO", "whale_gate": "1-Click Approval Pending"}, {"id": "CPEO-012", "entity_name": "ADP TotalSource III, Inc.", "parent_brand": "ADP TotalSource", "street": "10200 Sunset Drive", "city": "Miami", "state": "FL", "zip": "33173", "effective_date": "1/1/2017", "report_date": "8/7/2026", "source": "IRS Official Active CPEO List (irs.gov)", "target_titles": "VP of Risk / VP of Benefits / CFO", "whale_gate": "1-Click Approval Pending"}, {"id": "CPEO-013", "entity_name": "ADP TotalSource MI VI, LLC", "parent_brand": "ADP TotalSource", "street": "10200 Sunset Drive", "city": "Miami", "state": "FL", "zip": "33173", "effective_date": "1/1/2017", "report_date": "8/7/2026", "source": "IRS Official Active CPEO List (irs.gov)", "target_titles": "VP of Risk / VP of Benefits / CFO", "whale_gate": "1-Click Approval Pending"}, {"id": "CPEO-014", "entity_name": "ADP TotalSource MI VII, LLC", "parent_brand": "ADP TotalSource", "street": "10200 Sunset Drive", "city": "Miami", "state": "FL", "zip": "33173", "effective_date": "1/1/2017", "report_date": "8/7/2026", "source": "IRS Official Active CPEO List (irs.gov)", "target_titles": "VP of Risk / VP of Benefits / CFO", "whale_gate": "1-Click Approval Pending"}, {"id": "CPEO-015", "entity_name": "ADP TotalSource MI XXX, Inc.", "parent_brand": "ADP TotalSource", "street": "10200 Sunset Drive", "city": "Miami", "state": "FL", "zip": "33173", "effective_date": "1/1/2017", "report_date": "8/7/2026", "source": "IRS Official Active CPEO List (irs.gov)", "target_titles": "VP of Risk / VP of Benefits / CFO", "whale_gate": "1-Click Approval Pending"}, {"id": "CPEO-016", "entity_name": "ADP TotalSource NH XXVIII, Inc.", "parent_brand": "ADP TotalSource", "street": "10200 Sunset Drive", "city": "Miami", "state": "FL", "zip": "33173", "effective_date": "1/1/2017", "report_date": "8/7/2026", "source": "IRS Official Active CPEO List (irs.gov)", "target_titles": "VP of Risk / VP of Benefits / CFO", "whale_gate": "1-Click Approval Pending"}, {"id": "CPEO-017", "entity_name": "ADP TotalSource of CO XXIII, Inc.", "parent_brand": "ADP TotalSource", "street": "10200 Sunset Drive", "city": "Miami", "state": "FL", "zip": "33173", "effective_date": "1/1/2017", "report_date": "8/7/2026", "source": "IRS Official Active CPEO List (irs.gov)", "target_titles": "VP of Risk / VP of Benefits / CFO", "whale_gate": "1-Click Approval Pending"}, {"id": "CPEO-018", "entity_name": "ADP TotalSource, Inc", "parent_brand": "ADP TotalSource", "street": "10200 Sunset Drive", "city": "Miami", "state": "FL", "zip": "33173", "effective_date": "1/1/2017", "report_date": "8/7/2026", "source": "IRS Official Active CPEO List (irs.gov)", "target_titles": "VP of Risk / VP of Benefits / CFO", "whale_gate": "1-Click Approval Pending"}, {"id": "CPEO-019", "entity_name": "AMERICAN ONE SOURCE SOUTHWEST, INC.", "parent_brand": "American One Source", "street": "111 Burnett Court", "city": "Waco", "state": "TX", "zip": "76712", "effective_date": "10/1/2021", "report_date": "8/7/2026", "source": "IRS Official Active CPEO List (irs.gov)", "target_titles": "VP of Risk / VP of Benefits / CFO", "whale_gate": "1-Click Approval Pending"}, {"id": "CPEO-020", "entity_name": "AMERICAN ONE SOURCE, INC", "parent_brand": "American One Source", "street": "111 Burnett Court", "city": "Waco", "state": "TX", "zip": "76712", "effective_date": "10/1/2021", "report_date": "8/7/2026", "source": "IRS Official Active CPEO List (irs.gov)", "target_titles": "VP of Risk / VP of Benefits / CFO", "whale_gate": "1-Click Approval Pending"}, {"id": "CPEO-021", "entity_name": "Abel HR II Inc", "parent_brand": "Abel HR", "street": "2 Corporate Drive", "city": "Cranbury", "state": "NJ", "zip": "08512", "effective_date": "10/1/2018", "report_date": "8/7/2026", "source": "IRS Official Active CPEO List (irs.gov)", "target_titles": "VP of Risk / VP of Benefits / CFO", "whale_gate": "1-Click Approval Pending"}, {"id": "CPEO-022", "entity_name": "Abel HR III Inc", "parent_brand": "Abel HR", "street": "2 Corporate Drive", "city": "Cranbury", "state": "NJ", "zip": "08512", "effective_date": "10/1/2018", "report_date": "8/7/2026", "source": "IRS Official Active CPEO List (irs.gov)", "target_titles": "VP of Risk / VP of Benefits / CFO", "whale_gate": "1-Click Approval Pending"}, {"id": "CPEO-023", "entity_name": "Abel HR IV, Inc.", "parent_brand": "Abel HR", "street": "2 Corporate Drive", "city": "Cranbury", "state": "NJ", "zip": "08512", "effective_date": "10/1/2018", "report_date": "8/7/2026", "source": "IRS Official Active CPEO List (irs.gov)", "target_titles": "VP of Risk / VP of Benefits / CFO", "whale_gate": "1-Click Approval Pending"}, {"id": "CPEO-024", "entity_name": "Abel HR inc.", "parent_brand": "Abel HR", "street": "2 Corporate Drive", "city": "Cranbury", "state": "NJ", "zip": "08512", "effective_date": "10/1/2018", "report_date": "8/7/2026", "source": "IRS Official Active CPEO List (irs.gov)", "target_titles": "VP of Risk / VP of Benefits / CFO", "whale_gate": "1-Click Approval Pending"}, {"id": "CPEO-025", "entity_name": "Advantage Personnel Resources III, LLC", "parent_brand": "Advantage Personnel Resources", "street": "538 Broadhollow Road Suite 311", "city": "Melville", "state": "NY", "zip": "11747", "effective_date": "1/1/2025", "report_date": "8/7/2026", "source": "IRS Official Active CPEO List (irs.gov)", "target_titles": "VP of Risk / VP of Benefits / CFO", "whale_gate": "1-Click Approval Pending"}, {"id": "CPEO-026", "entity_name": "Advantage Personnel Resources, LLC", "parent_brand": "Advantage Personnel Resources", "street": "538 Broadhollow Road Suite 311", "city": "Melville", "state": "NY", "zip": "11747", "effective_date": "1/1/2025", "report_date": "8/7/2026", "source": "IRS Official Active CPEO List (irs.gov)", "target_titles": "VP of Risk / VP of Benefits / CFO", "whale_gate": "1-Click Approval Pending"}, {"id": "CPEO-027", "entity_name": "Alabama Staff, Inc.", "parent_brand": "Alabama Staff", "street": "1608 13th Avenue South Suite 220", "city": "Birmingham", "state": "AL", "zip": "35205", "effective_date": "7/1/2020", "report_date": "8/7/2026", "source": "IRS Official Active CPEO List (irs.gov)", "target_titles": "VP of Risk / VP of Benefits / CFO", "whale_gate": "1-Click Approval Pending"}, {"id": "CPEO-028", "entity_name": "Alcott HR Group I LLC", "parent_brand": "Alcott HR Group", "street": "71 Executive Blvd.", "city": "Farmingdale", "state": "NY", "zip": "11735", "effective_date": "4/1/2019", "report_date": "8/7/2026", "source": "IRS Official Active CPEO List (irs.gov)", "target_titles": "VP of Risk / VP of Benefits / CFO", "whale_gate": "1-Click Approval Pending"}, {"id": "CPEO-029", "entity_name": "Alcott HR Group LLC", "parent_brand": "Alcott HR Group", "street": "71 Executive Blvd", "city": "Farmingdale", "state": "NY", "zip": "11735", "effective_date": "1/1/2017", "report_date": "8/7/2026", "source": "IRS Official Active CPEO List (irs.gov)", "target_titles": "VP of Risk / VP of Benefits / CFO", "whale_gate": "1-Click Approval Pending"}, {"id": "CPEO-030", "entity_name": "Amplify HR Management, LLC", "parent_brand": "Amplify PEO", "street": "1033 Skokie Blvd Suite 430", "city": "Northbrook", "state": "IL", "zip": "60062", "effective_date": "1/1/2025", "report_date": "8/7/2026", "source": "IRS Official Active CPEO List (irs.gov)", "target_titles": "VP of Risk / VP of Benefits / CFO", "whale_gate": "1-Click Approval Pending"}, {"id": "CPEO-031", "entity_name": "Armhr, LLC", "parent_brand": "Armhr", "street": "5015 CAMPUSWOOD DR SUITE 204", "city": "East Syracuse", "state": "NY", "zip": "13057", "effective_date": "4/1/2020", "report_date": "8/7/2026", "source": "IRS Official Active CPEO List (irs.gov)", "target_titles": "VP of Risk / VP of Benefits / CFO", "whale_gate": "1-Click Approval Pending"}, {"id": "CPEO-032", "entity_name": "Aspen HR PEO II, LLC", "parent_brand": "Aspen HR PEO", "street": "545 Boyleston Street,6th Floor", "city": "Boston", "state": "MA", "zip": "02116", "effective_date": "7/1/2025", "report_date": "8/7/2026", "source": "IRS Official Active CPEO List (irs.gov)", "target_titles": "VP of Risk / VP of Benefits / CFO", "whale_gate": "1-Click Approval Pending"}, {"id": "CPEO-033", "entity_name": "Avalon HR", "parent_brand": "Avalon HR", "street": "2 LLC 100 S Pace Blvd", "city": "Pensacola", "state": "FL", "zip": "32502", "effective_date": "1/1/2017", "report_date": "8/7/2026", "source": "IRS Official Active CPEO List (irs.gov)", "target_titles": "VP of Risk / VP of Benefits / CFO", "whale_gate": "1-Click Approval Pending"}, {"id": "CPEO-034", "entity_name": "Avalon HR LLC", "parent_brand": "Avalon HR", "street": "9685 Soldier Creek", "city": "Rd Lillian", "state": "AL", "zip": "36549", "effective_date": "1/1/2017", "report_date": "8/7/2026", "source": "IRS Official Active CPEO List (irs.gov)", "target_titles": "VP of Risk / VP of Benefits / CFO", "whale_gate": "1-Click Approval Pending"}, {"id": "CPEO-035", "entity_name": "Axcet HR Solutions", "parent_brand": "Axcet HR Solutions", "street": "10975 Grandview Drive Suite 200", "city": "Overland Park", "state": "KS", "zip": "66210", "effective_date": "1/1/2017", "report_date": "8/7/2026", "source": "IRS Official Active CPEO List (irs.gov)", "target_titles": "VP of Risk / VP of Benefits / CFO", "whale_gate": "1-Click Approval Pending"}, {"id": "CPEO-036", "entity_name": "C2Essentials Inc", "parent_brand": "C2Essentials", "street": "22668 Batey Ct", "city": "Leesburg", "state": "VA", "zip": "20175", "effective_date": "1/1/2026", "report_date": "8/7/2026", "source": "IRS Official Active CPEO List (irs.gov)", "target_titles": "VP of Risk / VP of Benefits / CFO", "whale_gate": "1-Click Approval Pending"}, {"id": "CPEO-037", "entity_name": "CLEAR PEO III INC", "parent_brand": "CLEAR PEO", "street": "54 FRIENDS LANE UNIT 116", "city": "Newtown", "state": "PA", "zip": "18940", "effective_date": "7/1/2024", "report_date": "8/7/2026", "source": "IRS Official Active CPEO List (irs.gov)", "target_titles": "VP of Risk / VP of Benefits / CFO", "whale_gate": "1-Click Approval Pending"}, {"id": "CPEO-038", "entity_name": "Choice Employer Solutions III Inc", "parent_brand": "Choice Employer Solutions", "street": "1715 N Howard Ave Suite", "city": "Tampa", "state": "FL", "zip": "33607", "effective_date": "1/1/2017", "report_date": "8/7/2026", "source": "IRS Official Active CPEO List (irs.gov)", "target_titles": "VP of Risk / VP of Benefits / CFO", "whale_gate": "1-Click Approval Pending"}, {"id": "CPEO-039", "entity_name": "Choice Employer Solutions Inc", "parent_brand": "Choice Employer Solutions", "street": "1715 N Howard Ave Suite", "city": "Tampa", "state": "FL", "zip": "33607", "effective_date": "1/1/2017", "report_date": "8/7/2026", "source": "IRS Official Active CPEO List (irs.gov)", "target_titles": "VP of Risk / VP of Benefits / CFO", "whale_gate": "1-Click Approval Pending"}, {"id": "CPEO-040", "entity_name": "CoAdvantage Resources 85, LLC", "parent_brand": "CoAdvantage", "street": "101 Riverfront Blvd Suite 300", "city": "Bradenton", "state": "FL", "zip": "34205", "effective_date": "7/1/2026", "report_date": "8/7/2026", "source": "IRS Official Active CPEO List (irs.gov)", "target_titles": "VP of Risk / VP of Benefits / CFO", "whale_gate": "1-Click Approval Pending"}, {"id": "CPEO-041", "entity_name": "Concurrent HRO LLC", "parent_brand": "Concurrent HRO", "street": "11811 Upham St Unit", "city": "Broomfield", "state": "CO", "zip": "80020-0000", "effective_date": "10/1/2023", "report_date": "8/7/2026", "source": "IRS Official Active CPEO List (irs.gov)", "target_titles": "VP of Risk / VP of Benefits / CFO", "whale_gate": "1-Click Approval Pending"}, {"id": "CPEO-042", "entity_name": "DecisionHR 65, Inc.", "parent_brand": "DecisionHR", "street": "9455 Koger Blvd N Suite 110", "city": "St. Petersburg", "state": "FL", "zip": "33702", "effective_date": "1/1/2017", "report_date": "8/7/2026", "source": "IRS Official Active CPEO List (irs.gov)", "target_titles": "VP of Risk / VP of Benefits / CFO", "whale_gate": "1-Click Approval Pending"}, {"id": "CPEO-043", "entity_name": "DecisionHR 92, Inc.", "parent_brand": "DecisionHR", "street": "9455 Koger Blvd N Suite 110", "city": "St. Petersburg", "state": "FL", "zip": "33702", "effective_date": "1/1/2017", "report_date": "8/7/2026", "source": "IRS Official Active CPEO List (irs.gov)", "target_titles": "VP of Risk / VP of Benefits / CFO", "whale_gate": "1-Click Approval Pending"}, {"id": "CPEO-044", "entity_name": "DecisionHR PEO, Inc.", "parent_brand": "DecisionHR", "street": "9455 Koger Blvd N Suite 110", "city": "St. Petersburg", "state": "FL", "zip": "33702", "effective_date": "1/1/2017", "report_date": "8/7/2026", "source": "IRS Official Active CPEO List (irs.gov)", "target_titles": "VP of Risk / VP of Benefits / CFO", "whale_gate": "1-Click Approval Pending"}, {"id": "CPEO-045", "entity_name": "EMERGENT IV LLC", "parent_brand": "EMERGENT", "street": "480 WILDWOOD FOREST DR STE 250", "city": "The Woodlands", "state": "TX", "zip": "77380", "effective_date": "10/1/2018", "report_date": "8/7/2026", "source": "IRS Official Active CPEO List (irs.gov)", "target_titles": "VP of Risk / VP of Benefits / CFO", "whale_gate": "1-Click Approval Pending"}, {"id": "CPEO-046", "entity_name": "EMERGENT XIII LLC", "parent_brand": "EMERGENT", "street": "480 WILDWOOD FOREST DR STE 250", "city": "The Woodlands", "state": "TX", "zip": "77380", "effective_date": "10/1/2018", "report_date": "8/7/2026", "source": "IRS Official Active CPEO List (irs.gov)", "target_titles": "VP of Risk / VP of Benefits / CFO", "whale_gate": "1-Click Approval Pending"}, {"id": "CPEO-047", "entity_name": "EMERGENT XIV LLC", "parent_brand": "EMERGENT", "street": "480 WILDWOOD FOREST DR STE 250", "city": "The Woodlands", "state": "TX", "zip": "77380", "effective_date": "4/1/2021", "report_date": "8/7/2026", "source": "IRS Official Active CPEO List (irs.gov)", "target_titles": "VP of Risk / VP of Benefits / CFO", "whale_gate": "1-Click Approval Pending"}, {"id": "CPEO-048", "entity_name": "EMERGENT XV LLC", "parent_brand": "EMERGENT", "street": "480 WILDWOOD FOREST DR STE 250", "city": "The Woodlands", "state": "TX", "zip": "77380", "effective_date": "4/1/2021", "report_date": "8/7/2026", "source": "IRS Official Active CPEO List (irs.gov)", "target_titles": "VP of Risk / VP of Benefits / CFO", "whale_gate": "1-Click Approval Pending"}, {"id": "CPEO-049", "entity_name": "Engage PEO, LLC", "parent_brand": "Engage PEO", "street": "4211 W. Boy Scout Blvd Suite 500", "city": "Tampa", "state": "FL", "zip": "33607", "effective_date": "1/1/2017", "report_date": "8/7/2026", "source": "IRS Official Active CPEO List (irs.gov)", "target_titles": "VP of Risk / VP of Benefits / CFO", "whale_gate": "1-Click Approval Pending"}, {"id": "CPEO-050", "entity_name": "Erigo, Inc.", "parent_brand": "Erigo", "street": "211 Grandview Drive Ste 206", "city": "Ft. Mitchell", "state": "KY", "zip": "41017", "effective_date": "1/1/2017", "report_date": "8/7/2026", "source": "IRS Official Active CPEO List (irs.gov)", "target_titles": "VP of Risk / VP of Benefits / CFO", "whale_gate": "1-Click Approval Pending"}, {"id": "CPEO-051", "entity_name": "Extensis II Inc.", "parent_brand": "ExtensisHR", "street": "485 Route 1 South Building", "city": "Iselin", "state": "NJ", "zip": "08830", "effective_date": "1/1/2017", "report_date": "8/7/2026", "source": "IRS Official Active CPEO List (irs.gov)", "target_titles": "VP of Risk / VP of Benefits / CFO", "whale_gate": "1-Click Approval Pending"}, {"id": "CPEO-052", "entity_name": "Extensis III, Inc.", "parent_brand": "ExtensisHR", "street": "485 Route 1 South Building", "city": "Iselin", "state": "NJ", "zip": "08830", "effective_date": "1/1/2017", "report_date": "8/7/2026", "source": "IRS Official Active CPEO List (irs.gov)", "target_titles": "VP of Risk / VP of Benefits / CFO", "whale_gate": "1-Click Approval Pending"}, {"id": "CPEO-053", "entity_name": "Extensis IV, Inc.", "parent_brand": "ExtensisHR", "street": "485 Route 1 South Building", "city": "Iselin", "state": "NJ", "zip": "08830", "effective_date": "1/1/2017", "report_date": "8/7/2026", "source": "IRS Official Active CPEO List (irs.gov)", "target_titles": "VP of Risk / VP of Benefits / CFO", "whale_gate": "1-Click Approval Pending"}, {"id": "CPEO-054", "entity_name": "Extensis Inc.", "parent_brand": "ExtensisHR", "street": "485 Route 1 South Building", "city": "Iselin", "state": "NJ", "zip": "08830", "effective_date": "1/1/2017", "report_date": "8/7/2026", "source": "IRS Official Active CPEO List (irs.gov)", "target_titles": "VP of Risk / VP of Benefits / CFO", "whale_gate": "1-Click Approval Pending"}, {"id": "CPEO-055", "entity_name": "Extensis VI LLC", "parent_brand": "ExtensisHR", "street": "485 Route 1 South Building", "city": "Iselin", "state": "NJ", "zip": "08830", "effective_date": "1/1/2017", "report_date": "8/7/2026", "source": "IRS Official Active CPEO List (irs.gov)", "target_titles": "VP of Risk / VP of Benefits / CFO", "whale_gate": "1-Click Approval Pending"}, {"id": "CPEO-056", "entity_name": "Extensis VIII Inc.", "parent_brand": "ExtensisHR", "street": "485 Route 1 South Building", "city": "Iselin", "state": "NJ", "zip": "08830", "effective_date": "1/1/2017", "report_date": "8/7/2026", "source": "IRS Official Active CPEO List (irs.gov)", "target_titles": "VP of Risk / VP of Benefits / CFO", "whale_gate": "1-Click Approval Pending"}, {"id": "CPEO-057", "entity_name": "G & H Services LTD", "parent_brand": "G & H Services", "street": "171 Quarry Road", "city": "Leola", "state": "PA", "zip": "17540", "effective_date": "1/1/2026", "report_date": "8/7/2026", "source": "IRS Official Active CPEO List (irs.gov)", "target_titles": "VP of Risk / VP of Benefits / CFO", "whale_gate": "1-Click Approval Pending"}, {"id": "CPEO-058", "entity_name": "G&A Outsourcing VII, LLC", "parent_brand": "G&A Partners", "street": "17220 Katy Freeway Suite 350", "city": "Houston", "state": "TX", "zip": "77094", "effective_date": "10/1/2020", "report_date": "8/7/2026", "source": "IRS Official Active CPEO List (irs.gov)", "target_titles": "VP of Risk / VP of Benefits / CFO", "whale_gate": "1-Click Approval Pending"}, {"id": "CPEO-059", "entity_name": "Genesis HR Solutions, Inc.", "parent_brand": "Genesis HR Solutions", "street": "30 CORPORATE DRIVE SUITE 100", "city": "Burlington", "state": "MA", "zip": "01803", "effective_date": "1/1/2017", "report_date": "8/7/2026", "source": "IRS Official Active CPEO List (irs.gov)", "target_titles": "VP of Risk / VP of Benefits / CFO", "whale_gate": "1-Click Approval Pending"}, {"id": "CPEO-060", "entity_name": "Group Management Services Inc", "parent_brand": "Group Management Services (GMS)", "street": "3750 Timberlake Drive", "city": "Richfield", "state": "OH", "zip": "44286", "effective_date": "1/1/2018", "report_date": "8/7/2026", "source": "IRS Official Active CPEO List (irs.gov)", "target_titles": "VP of Risk / VP of Benefits / CFO", "whale_gate": "1-Click Approval Pending"}, {"id": "CPEO-061", "entity_name": "HAWAII EMPLOYEE LEASING PROFESSIONALS LLC 75-5591 PALANI ROAD SUITE", "parent_brand": "HAWAII EMPLOYEE LEASING PROFESSIONALS LLC 75-5591 PALANI ROAD SUITE", "street": "3008", "city": "Kailua Kona", "state": "HI", "zip": "96740", "effective_date": "1/1/2018", "report_date": "8/7/2026", "source": "IRS Official Active CPEO List (irs.gov)", "target_titles": "VP of Risk / VP of Benefits / CFO", "whale_gate": "1-Click Approval Pending"}, {"id": "CPEO-062", "entity_name": "HR Hawaii Inc 75-5591 Palani Road Suite", "parent_brand": "HR Hawaii Inc 75-5591 Palani Road Suite", "street": "3008", "city": "Kailua-Kona", "state": "HI", "zip": "96740", "effective_date": "1/1/2020", "report_date": "8/7/2026", "source": "IRS Official Active CPEO List (irs.gov)", "target_titles": "VP of Risk / VP of Benefits / CFO", "whale_gate": "1-Click Approval Pending"}, {"id": "CPEO-063", "entity_name": "HR Resourcing LLC", "parent_brand": "HR Resourcing", "street": "10303 E Dry Creek Rd Ste 400", "city": "Englewood", "state": "CO", "zip": "80112", "effective_date": "1/1/2017", "report_date": "8/7/2026", "source": "IRS Official Active CPEO List (irs.gov)", "target_titles": "VP of Risk / VP of Benefits / CFO", "whale_gate": "1-Click Approval Pending"}, {"id": "CPEO-064", "entity_name": "HR Service Group LLC", "parent_brand": "HR Service Group", "street": "9160 Guilford Road 1st Floor", "city": "Columbia", "state": "MD", "zip": "21046", "effective_date": "7/1/2020", "report_date": "8/7/2026", "source": "IRS Official Active CPEO List (irs.gov)", "target_titles": "VP of Risk / VP of Benefits / CFO", "whale_gate": "1-Click Approval Pending"}, {"id": "CPEO-065", "entity_name": "INFINITI HR, LLC", "parent_brand": "Infiniti HR", "street": "3905 National Drive Suite 400", "city": "Burtonsville", "state": "MD", "zip": "20866", "effective_date": "10/1/2018", "report_date": "8/7/2026", "source": "IRS Official Active CPEO List (irs.gov)", "target_titles": "VP of Risk / VP of Benefits / CFO", "whale_gate": "1-Click Approval Pending"}, {"id": "CPEO-066", "entity_name": "INTELLIPRO SERVICE INC.", "parent_brand": "INTELLIPRO SERVICE", "street": "160 E Tasman Drive Suite 200-8", "city": "San Jose", "state": "CA", "zip": "95134", "effective_date": "7/1/2023", "report_date": "8/7/2026", "source": "IRS Official Active CPEO List (irs.gov)", "target_titles": "VP of Risk / VP of Benefits / CFO", "whale_gate": "1-Click Approval Pending"}, {"id": "CPEO-067", "entity_name": "InTandem Human Resources, LLC", "parent_brand": "InTandem Human Resources", "street": "650 S Cherry St. Suite 1221", "city": "Denver", "state": "CO", "zip": "80246", "effective_date": "1/1/2017", "report_date": "8/7/2026", "source": "IRS Official Active CPEO List (irs.gov)", "target_titles": "VP of Risk / VP of Benefits / CFO", "whale_gate": "1-Click Approval Pending"}, {"id": "CPEO-068", "entity_name": "Insperity PEO HR, Inc.", "parent_brand": "Insperity", "street": "19001 Crescent Springs Drive", "city": "Kingwood", "state": "TX", "zip": "77339", "effective_date": "1/1/2026", "report_date": "8/7/2026", "source": "IRS Official Active CPEO List (irs.gov)", "target_titles": "VP of Risk / VP of Benefits / CFO", "whale_gate": "1-Click Approval Pending"}, {"id": "CPEO-069", "entity_name": "Insperity PEO Services, L.P.", "parent_brand": "Insperity", "street": "19001 Crescent Springs Drive", "city": "Kingwood", "state": "TX", "zip": "77339", "effective_date": "1/1/2017", "report_date": "8/7/2026", "source": "IRS Official Active CPEO List (irs.gov)", "target_titles": "VP of Risk / VP of Benefits / CFO", "whale_gate": "1-Click Approval Pending"}, {"id": "CPEO-070", "entity_name": "Justworks Employment Group II LLC", "parent_brand": "Justworks", "street": "55 Water St, 29th Floor", "city": "New York", "state": "NY", "zip": "10041", "effective_date": "7/1/2025", "report_date": "8/7/2026", "source": "IRS Official Active CPEO List (irs.gov)", "target_titles": "VP of Risk / VP of Benefits / CFO", "whale_gate": "1-Click Approval Pending"}, {"id": "CPEO-071", "entity_name": "Justworks Employment Group III LLC", "parent_brand": "Justworks", "street": "55 Water St, 29th Floor", "city": "New York", "state": "NY", "zip": "10041", "effective_date": "7/1/2025", "report_date": "8/7/2026", "source": "IRS Official Active CPEO List (irs.gov)", "target_titles": "VP of Risk / VP of Benefits / CFO", "whale_gate": "1-Click Approval Pending"}, {"id": "CPEO-072", "entity_name": "Justworks Employment Group IV LLC", "parent_brand": "Justworks", "street": "55 Water St, 29th Floor", "city": "New York", "state": "NY", "zip": "10041", "effective_date": "7/1/2025", "report_date": "8/7/2026", "source": "IRS Official Active CPEO List (irs.gov)", "target_titles": "VP of Risk / VP of Benefits / CFO", "whale_gate": "1-Click Approval Pending"}, {"id": "CPEO-073", "entity_name": "Justworks Employment Group LLC", "parent_brand": "Justworks", "street": "55 Water St 29th Floor", "city": "New York", "state": "NY", "zip": "10041", "effective_date": "1/1/2017", "report_date": "8/7/2026", "source": "IRS Official Active CPEO List (irs.gov)", "target_titles": "VP of Risk / VP of Benefits / CFO", "whale_gate": "1-Click Approval Pending"}, {"id": "CPEO-074", "entity_name": "LBMC Employment Partners, LLC", "parent_brand": "LBMC Employment Partners", "street": "201 Franklin Road, Suite 200", "city": "Brentwood", "state": "TN", "zip": "37027", "effective_date": "1/1/2017", "report_date": "8/7/2026", "source": "IRS Official Active CPEO List (irs.gov)", "target_titles": "VP of Risk / VP of Benefits / CFO", "whale_gate": "1-Click Approval Pending"}, {"id": "CPEO-075", "entity_name": "Landrum Professional Employer Services, Inc. III", "parent_brand": "LandrumHR", "street": "219 E Garden Street Suite 500", "city": "Pensacola", "state": "FL", "zip": "32502", "effective_date": "1/1/2017", "report_date": "8/7/2026", "source": "IRS Official Active CPEO List (irs.gov)", "target_titles": "VP of Risk / VP of Benefits / CFO", "whale_gate": "1-Click Approval Pending"}, {"id": "CPEO-076", "entity_name": "Lever1, LLC", "parent_brand": "Lever1", "street": "5200 Metcalf Ave Suite 300", "city": "Overland Park", "state": "KS", "zip": "66202", "effective_date": "4/1/2022", "report_date": "8/7/2026", "source": "IRS Official Active CPEO List (irs.gov)", "target_titles": "VP of Risk / VP of Benefits / CFO", "whale_gate": "1-Click Approval Pending"}, {"id": "CPEO-077", "entity_name": "Nextep Business Solutions III Inc.", "parent_brand": "Nextep", "street": "1800 N. Interstate Drive", "city": "Norman", "state": "OK", "zip": "73072", "effective_date": "1/1/2017", "report_date": "8/7/2026", "source": "IRS Official Active CPEO List (irs.gov)", "target_titles": "VP of Risk / VP of Benefits / CFO", "whale_gate": "1-Click Approval Pending"}, {"id": "CPEO-078", "entity_name": "Nextep Business Solutions IV Inc.", "parent_brand": "Nextep", "street": "1800 N. Interstate Drive", "city": "Norman", "state": "OK", "zip": "73072", "effective_date": "1/1/2017", "report_date": "8/7/2026", "source": "IRS Official Active CPEO List (irs.gov)", "target_titles": "VP of Risk / VP of Benefits / CFO", "whale_gate": "1-Click Approval Pending"}, {"id": "CPEO-079", "entity_name": "Nextep Business Solutions V Inc.", "parent_brand": "Nextep", "street": "1800 N. Interstate Drive", "city": "Norman", "state": "OK", "zip": "73072", "effective_date": "1/1/2017", "report_date": "8/7/2026", "source": "IRS Official Active CPEO List (irs.gov)", "target_titles": "VP of Risk / VP of Benefits / CFO", "whale_gate": "1-Click Approval Pending"}, {"id": "CPEO-080", "entity_name": "Nextep Business Solutions VI Inc.", "parent_brand": "Nextep", "street": "1800 N. Interstate Drive", "city": "Norman", "state": "OK", "zip": "73072", "effective_date": "1/1/2017", "report_date": "8/7/2026", "source": "IRS Official Active CPEO List (irs.gov)", "target_titles": "VP of Risk / VP of Benefits / CFO", "whale_gate": "1-Click Approval Pending"}, {"id": "CPEO-081", "entity_name": "Nextep Business Solutions VII, Inc.", "parent_brand": "Nextep", "street": "1800 N. Interstate Drive", "city": "Norman", "state": "OK", "zip": "73072", "effective_date": "1/1/2017", "report_date": "8/7/2026", "source": "IRS Official Active CPEO List (irs.gov)", "target_titles": "VP of Risk / VP of Benefits / CFO", "whale_gate": "1-Click Approval Pending"}, {"id": "CPEO-082", "entity_name": "Nextep Business Solutions, Inc.", "parent_brand": "Nextep", "street": "1800 N. Interstate Drive", "city": "Norman", "state": "OK", "zip": "73072", "effective_date": "1/1/2017", "report_date": "8/7/2026", "source": "IRS Official Active CPEO List (irs.gov)", "target_titles": "VP of Risk / VP of Benefits / CFO", "whale_gate": "1-Click Approval Pending"}, {"id": "CPEO-083", "entity_name": "Nextep, Inc.", "parent_brand": "Nextep", "street": "1800 N. Interstate Drive", "city": "Norman", "state": "OK", "zip": "73072", "effective_date": "1/1/2017", "report_date": "8/7/2026", "source": "IRS Official Active CPEO List (irs.gov)", "target_titles": "VP of Risk / VP of Benefits / CFO", "whale_gate": "1-Click Approval Pending"}, {"id": "CPEO-084", "entity_name": "Oasis HR Solutions III, LLC", "parent_brand": "Paychex PEO / Oasis", "street": "2054 Vista Parkway, Suite 300", "city": "West Palm Beach", "state": "FL", "zip": "33411", "effective_date": "1/1/2017", "report_date": "8/7/2026", "source": "IRS Official Active CPEO List (irs.gov)", "target_titles": "VP of Risk / VP of Benefits / CFO", "whale_gate": "1-Click Approval Pending"}, {"id": "CPEO-085", "entity_name": "OnePoint HRO LLC", "parent_brand": "OnePoint HRO", "street": "10303 E Dry Creek Rd Suite 400", "city": "Englewood", "state": "CO", "zip": "80112", "effective_date": "1/1/2017", "report_date": "8/7/2026", "source": "IRS Official Active CPEO List (irs.gov)", "target_titles": "VP of Risk / VP of Benefits / CFO", "whale_gate": "1-Click Approval Pending"}, {"id": "CPEO-086", "entity_name": "Optimum Employer Solutions, LLC.", "parent_brand": "Optimum Employer Solutions", "street": "2530 RED HILL AVENUE SUITE 200", "city": "Santa Ana", "state": "CA", "zip": "92705", "effective_date": "4/1/2022", "report_date": "8/7/2026", "source": "IRS Official Active CPEO List (irs.gov)", "target_titles": "VP of Risk / VP of Benefits / CFO", "whale_gate": "1-Click Approval Pending"}, {"id": "CPEO-087", "entity_name": "Pathgoal Employer Services, LLC", "parent_brand": "Pathgoal Employer Services", "street": "538 Broadhollow Road Suite 311", "city": "Melville", "state": "NY", "zip": "11747", "effective_date": "1/1/2025", "report_date": "8/7/2026", "source": "IRS Official Active CPEO List (irs.gov)", "target_titles": "VP of Risk / VP of Benefits / CFO", "whale_gate": "1-Click Approval Pending"}, {"id": "CPEO-088", "entity_name": "Paychex PEO VI LLC", "parent_brand": "Paychex PEO / Oasis", "street": "970 Lake Carillon Drive Suite 400", "city": "St. Petersb Urg", "state": "FL", "zip": "33716", "effective_date": "1/1/2017", "report_date": "8/7/2026", "source": "IRS Official Active CPEO List (irs.gov)", "target_titles": "VP of Risk / VP of Benefits / CFO", "whale_gate": "1-Click Approval Pending"}, {"id": "CPEO-089", "entity_name": "Paychex PEO VII, LLC", "parent_brand": "Paychex PEO / Oasis", "street": "970 Lake Carillon Drive Suite 400", "city": "St. Petersb Urg", "state": "FL", "zip": "33716", "effective_date": "1/1/2017", "report_date": "8/7/2026", "source": "IRS Official Active CPEO List (irs.gov)", "target_titles": "VP of Risk / VP of Benefits / CFO", "whale_gate": "1-Click Approval Pending"}, {"id": "CPEO-090", "entity_name": "Prestige Employee Administrators II, LLC.", "parent_brand": "PrestigePEO", "street": "538 Broadhollow Road Suite 311", "city": "Melville", "state": "NY", "zip": "11747", "effective_date": "1/1/2017", "report_date": "8/7/2026", "source": "IRS Official Active CPEO List (irs.gov)", "target_titles": "VP of Risk / VP of Benefits / CFO", "whale_gate": "1-Click Approval Pending"}, {"id": "CPEO-091", "entity_name": "Prestige Employee Administrators, LLC", "parent_brand": "PrestigePEO", "street": "538 Broadhollow Road Suite 311", "city": "Melville", "state": "NY", "zip": "11747", "effective_date": "1/1/2017", "report_date": "8/7/2026", "source": "IRS Official Active CPEO List (irs.gov)", "target_titles": "VP of Risk / VP of Benefits / CFO", "whale_gate": "1-Click Approval Pending"}, {"id": "CPEO-092", "entity_name": "Prestige PEO III LLC", "parent_brand": "PrestigePEO", "street": "538 Broadhollow Road Suite 311", "city": "Melville", "state": "NY", "zip": "11747", "effective_date": "1/1/2022", "report_date": "8/7/2026", "source": "IRS Official Active CPEO List (irs.gov)", "target_titles": "VP of Risk / VP of Benefits / CFO", "whale_gate": "1-Click Approval Pending"}, {"id": "CPEO-093", "entity_name": "Professional Employer Resources, Inc.", "parent_brand": "Professional Employer Resources", "street": "500 N. Maitland Avenue Suite 201", "city": "Maitland", "state": "FL", "zip": "32751", "effective_date": "1/1/2020", "report_date": "8/7/2026", "source": "IRS Official Active CPEO List (irs.gov)", "target_titles": "VP of Risk / VP of Benefits / CFO", "whale_gate": "1-Click Approval Pending"}, {"id": "CPEO-094", "entity_name": "Propel PEO, Inc.", "parent_brand": "Propel PEO", "street": "669 N. Academy Street", "city": "Greenville", "state": "SC", "zip": "29601", "effective_date": "1/1/2017", "report_date": "8/7/2026", "source": "IRS Official Active CPEO List (irs.gov)", "target_titles": "VP of Risk / VP of Benefits / CFO", "whale_gate": "1-Click Approval Pending"}, {"id": "CPEO-095", "entity_name": "QUESTCO HR LLC", "parent_brand": "Questco", "street": "480 WILDWOOD FOREST DR STE 250", "city": "The Woodlands", "state": "TX", "zip": "77380", "effective_date": "10/1/2018", "report_date": "8/7/2026", "source": "IRS Official Active CPEO List (irs.gov)", "target_titles": "VP of Risk / VP of Benefits / CFO", "whale_gate": "1-Click Approval Pending"}, {"id": "CPEO-096", "entity_name": "Resourcing Edge 2, LLC", "parent_brand": "Resourcing Edge", "street": "1309 Ridge Road Suite 200", "city": "Rockwall", "state": "TX", "zip": "75087", "effective_date": "10/1/2017", "report_date": "8/7/2026", "source": "IRS Official Active CPEO List (irs.gov)", "target_titles": "VP of Risk / VP of Benefits / CFO", "whale_gate": "1-Click Approval Pending"}, {"id": "CPEO-097", "entity_name": "Resourcing Edge 3, LLC", "parent_brand": "Resourcing Edge", "street": "1309 Ridge Road Suite 200", "city": "Rockwall", "state": "TX", "zip": "75087", "effective_date": "10/1/2017", "report_date": "8/7/2026", "source": "IRS Official Active CPEO List (irs.gov)", "target_titles": "VP of Risk / VP of Benefits / CFO", "whale_gate": "1-Click Approval Pending"}, {"id": "CPEO-098", "entity_name": "Resourcing Edge I, LLC", "parent_brand": "Resourcing Edge", "street": "1309 Ridge Road Suite 200", "city": "Rockwall", "state": "TX", "zip": "75087", "effective_date": "1/1/2017", "report_date": "8/7/2026", "source": "IRS Official Active CPEO List (irs.gov)", "target_titles": "VP of Risk / VP of Benefits / CFO", "whale_gate": "1-Click Approval Pending"}, {"id": "CPEO-099", "entity_name": "S2 HR Solutions 1A, LLC", "parent_brand": "S2 HR Solutions 1A", "street": "4211 W. Boy Scout Blvd Suite 500", "city": "Tampa", "state": "FL", "zip": "33607", "effective_date": "1/1/2017", "report_date": "8/7/2026", "source": "IRS Official Active CPEO List (irs.gov)", "target_titles": "VP of Risk / VP of Benefits / CFO", "whale_gate": "1-Click Approval Pending"}, {"id": "CPEO-100", "entity_name": "S2 HR Solutions 1B, LLC", "parent_brand": "S2 HR Solutions 1B", "street": "4211 W. Boy Scout Blvd Suite 500", "city": "Tampa", "state": "FL", "zip": "33607", "effective_date": "1/1/2017", "report_date": "8/7/2026", "source": "IRS Official Active CPEO List (irs.gov)", "target_titles": "VP of Risk / VP of Benefits / CFO", "whale_gate": "1-Click Approval Pending"}, {"id": "CPEO-101", "entity_name": "S2 HR Solutions 1C, LLC", "parent_brand": "S2 HR Solutions 1C", "street": "4211 W. Boy Scout Blvd Suite 500", "city": "Tampa", "state": "FL", "zip": "33607", "effective_date": "1/1/2017", "report_date": "8/7/2026", "source": "IRS Official Active CPEO List (irs.gov)", "target_titles": "VP of Risk / VP of Benefits / CFO", "whale_gate": "1-Click Approval Pending"}, {"id": "CPEO-102", "entity_name": "S2 HR Solutions 1D, LLC", "parent_brand": "S2 HR Solutions 1D", "street": "4211 W. Boy Scout Blvd Suite 500", "city": "Tampa", "state": "FL", "zip": "33607", "effective_date": "1/1/2017", "report_date": "8/7/2026", "source": "IRS Official Active CPEO List (irs.gov)", "target_titles": "VP of Risk / VP of Benefits / CFO", "whale_gate": "1-Click Approval Pending"}, {"id": "CPEO-103", "entity_name": "S2 HR Solutions 2A, LLC", "parent_brand": "S2 HR Solutions 2A", "street": "4211 W. Boy Scout Blvd Suite 500", "city": "Tampa", "state": "FL", "zip": "33607", "effective_date": "7/1/2021", "report_date": "8/7/2026", "source": "IRS Official Active CPEO List (irs.gov)", "target_titles": "VP of Risk / VP of Benefits / CFO", "whale_gate": "1-Click Approval Pending"}, {"id": "CPEO-104", "entity_name": "S2 HR Solutions 2B, LLC", "parent_brand": "S2 HR Solutions 2B", "street": "4211 W. Boy Scout Blvd Suite 500", "city": "Tampa", "state": "FL", "zip": "33607", "effective_date": "7/1/2021", "report_date": "8/7/2026", "source": "IRS Official Active CPEO List (irs.gov)", "target_titles": "VP of Risk / VP of Benefits / CFO", "whale_gate": "1-Click Approval Pending"}, {"id": "CPEO-105", "entity_name": "S2 HR Solutions 2C, LLC", "parent_brand": "S2 HR Solutions 2C", "street": "4211 W. Boy Scout Blvd Suite 500", "city": "Tampa", "state": "FL", "zip": "33607", "effective_date": "7/1/2021", "report_date": "8/7/2026", "source": "IRS Official Active CPEO List (irs.gov)", "target_titles": "VP of Risk / VP of Benefits / CFO", "whale_gate": "1-Click Approval Pending"}, {"id": "CPEO-106", "entity_name": "S2 HR Solutions 2D, LLC", "parent_brand": "S2 HR Solutions 2D", "street": "4211 W. Boy Scout Blvd Suite 500", "city": "Tampa", "state": "FL", "zip": "33607", "effective_date": "1/1/2017", "report_date": "8/7/2026", "source": "IRS Official Active CPEO List (irs.gov)", "target_titles": "VP of Risk / VP of Benefits / CFO", "whale_gate": "1-Click Approval Pending"}, {"id": "CPEO-107", "entity_name": "S2 HR Solutions Group 1, LLC", "parent_brand": "S2 HR Solutions Group 1", "street": "4211 W. Boy Scout Blvd Suite 500", "city": "Clearwater", "state": "FL", "zip": "33607", "effective_date": "1/1/2017", "report_date": "8/7/2026", "source": "IRS Official Active CPEO List (irs.gov)", "target_titles": "VP of Risk / VP of Benefits / CFO", "whale_gate": "1-Click Approval Pending"}, {"id": "CPEO-108", "entity_name": "SWBC Professional Employer Services I LLC", "parent_brand": "SWBC Professional Employer Services", "street": "30815 US Hwy 281", "city": "Bulverde", "state": "TX", "zip": "78163", "effective_date": "1/1/2017", "report_date": "8/7/2026", "source": "IRS Official Active CPEO List (irs.gov)", "target_titles": "VP of Risk / VP of Benefits / CFO", "whale_gate": "1-Click Approval Pending"}, {"id": "CPEO-109", "entity_name": "SWBC Professional Employer Services II LLC", "parent_brand": "SWBC Professional Employer Services", "street": "30815 US Hwy 281", "city": "Bulverde", "state": "TX", "zip": "78163", "effective_date": "1/1/2017", "report_date": "8/7/2026", "source": "IRS Official Active CPEO List (irs.gov)", "target_titles": "VP of Risk / VP of Benefits / CFO", "whale_gate": "1-Click Approval Pending"}, {"id": "CPEO-110", "entity_name": "SWBC Professional Employer Services III LLC", "parent_brand": "SWBC Professional Employer Services", "street": "30815 US Hwy 281", "city": "Bulverde", "state": "TX", "zip": "78163", "effective_date": "1/1/2017", "report_date": "8/7/2026", "source": "IRS Official Active CPEO List (irs.gov)", "target_titles": "VP of Risk / VP of Benefits / CFO", "whale_gate": "1-Click Approval Pending"}, {"id": "CPEO-111", "entity_name": "Sequoia", "parent_brand": "Sequoia One", "street": "One PEO, LLC 1033 W Roosevelt Way 3rd floor", "city": "Tempe", "state": "AZ", "zip": "85288", "effective_date": "1/1/2018", "report_date": "8/7/2026", "source": "IRS Official Active CPEO List (irs.gov)", "target_titles": "VP of Risk / VP of Benefits / CFO", "whale_gate": "1-Click Approval Pending"}, {"id": "CPEO-112", "entity_name": "Staff Management, Inc.", "parent_brand": "Staff Management", "street": "5919 Spring Creek Road", "city": "Rockford", "state": "IL", "zip": "61114", "effective_date": "1/1/2017", "report_date": "8/7/2026", "source": "IRS Official Active CPEO List (irs.gov)", "target_titles": "VP of Risk / VP of Benefits / CFO", "whale_gate": "1-Click Approval Pending"}, {"id": "CPEO-113", "entity_name": "Stafflink Outsourcing II, LLC", "parent_brand": "Stafflink Outsourcing", "street": "538 Broadhollow Road Suite 311", "city": "Melville", "state": "NY", "zip": "11747", "effective_date": "1/1/2025", "report_date": "8/7/2026", "source": "IRS Official Active CPEO List (irs.gov)", "target_titles": "VP of Risk / VP of Benefits / CFO", "whale_gate": "1-Click Approval Pending"}, {"id": "CPEO-114", "entity_name": "Stafflink Outsourcing IV, LLC", "parent_brand": "Stafflink Outsourcing", "street": "538 Broadhollow Road Suite 311", "city": "Melville", "state": "NY", "zip": "11747", "effective_date": "1/1/2025", "report_date": "8/7/2026", "source": "IRS Official Active CPEO List (irs.gov)", "target_titles": "VP of Risk / VP of Benefits / CFO", "whale_gate": "1-Click Approval Pending"}, {"id": "CPEO-115", "entity_name": "Syndeo Outsourcing II, LLC", "parent_brand": "Syndeo", "street": "3504 N. Great Plains Dr. Ste. 200", "city": "Wichita", "state": "KS", "zip": "67220", "effective_date": "4/1/2023", "report_date": "8/7/2026", "source": "IRS Official Active CPEO List (irs.gov)", "target_titles": "VP of Risk / VP of Benefits / CFO", "whale_gate": "1-Click Approval Pending"}, {"id": "CPEO-116", "entity_name": "Syndeo Outsourcing, LLC", "parent_brand": "Syndeo", "street": "3504 N Great Plains Dr Ste 200", "city": "Wichita", "state": "KS", "zip": "67230", "effective_date": "1/1/2017", "report_date": "8/7/2026", "source": "IRS Official Active CPEO List (irs.gov)", "target_titles": "VP of Risk / VP of Benefits / CFO", "whale_gate": "1-Click Approval Pending"}, {"id": "CPEO-117", "entity_name": "TRANSCOMP, INC.", "parent_brand": "TRANSCOMP", "street": "111 Burnett court", "city": "Waco", "state": "TX", "zip": "76712", "effective_date": "10/1/2021", "report_date": "8/7/2026", "source": "IRS Official Active CPEO List (irs.gov)", "target_titles": "VP of Risk / VP of Benefits / CFO", "whale_gate": "1-Click Approval Pending"}, {"id": "CPEO-118", "entity_name": "TRANSPORT TAX CONSULTING INC.", "parent_brand": "TRANSPORT TAX CONSULTING", "street": "480 WILDWOOD FOREST DR STE 250", "city": "The Woodlands", "state": "TX", "zip": "77380", "effective_date": "4/1/2021", "report_date": "8/7/2026", "source": "IRS Official Active CPEO List (irs.gov)", "target_titles": "VP of Risk / VP of Benefits / CFO", "whale_gate": "1-Click Approval Pending"}, {"id": "CPEO-119", "entity_name": "The Employer Advantage, LLC", "parent_brand": "The Employer Advantage", "street": "3131 Ten Pin Ln", "city": "Joplin", "state": "MO", "zip": "64801", "effective_date": "1/1/2018", "report_date": "8/7/2026", "source": "IRS Official Active CPEO List (irs.gov)", "target_titles": "VP of Risk / VP of Benefits / CFO", "whale_gate": "1-Click Approval Pending"}, {"id": "CPEO-120", "entity_name": "The Labor Source, Inc.", "parent_brand": "The Labor Source", "street": "250 N Orange Ave Suite 1500", "city": "Orlando", "state": "FL", "zip": "32801", "effective_date": "7/1/2021", "report_date": "8/7/2026", "source": "IRS Official Active CPEO List (irs.gov)", "target_titles": "VP of Risk / VP of Benefits / CFO", "whale_gate": "1-Click Approval Pending"}, {"id": "CPEO-121", "entity_name": "TriNet HR III-B, Inc.", "parent_brand": "TriNet", "street": "One Park Place Suite 600", "city": "Dublin", "state": "CA", "zip": "94568", "effective_date": "7/1/2018", "report_date": "8/7/2026", "source": "IRS Official Active CPEO List (irs.gov)", "target_titles": "VP of Risk / VP of Benefits / CFO", "whale_gate": "1-Click Approval Pending"}, {"id": "CPEO-122", "entity_name": "WorkSmart Systems, Inc", "parent_brand": "WorkSmart Systems", "street": "8531", "city": "Indianapolis", "state": "IN", "zip": "46250", "effective_date": "1/1/2019", "report_date": "8/7/2026", "source": "IRS Official Active CPEO List (irs.gov)", "target_titles": "VP of Risk / VP of Benefits / CFO", "whale_gate": "1-Click Approval Pending"}], "states": ["AL", "AZ", "CA", "CO", "FL", "HI", "IL", "IN", "KS", "KY", "MA", "MD", "MO", "NJ", "NY", "OH", "OK", "PA", "SC", "TN", "TX", "VA"], "statePain": [{"state": "Alaska", "abbr": "AK", "priority": "Tier 1 \u00b7 Extreme Cost + Frontier Access Gap", "single_prem_meps": 8841, "family_prem_2024": 27200, "single_deductible": 2250, "hpsa_designations": 94, "hpsa_pop": 321400, "hpsa_need_met_pct": 0.305, "practitioners_needed": 88, "source_note": "AHRQ MEPS-IC Research Findings #51 (2021-23) + SHADAC/KFF 2024 + HRSA HPSA", "agent_hook": "Alaska employers pay $8,841/yr for single coverage (+15.1% above US avg) while ~69.5% of rural primary-care need goes unmet (HRSA). Bundling WC with PayGo + Preventative Care cuts net employer outlay and adds instant virtual primary-care access.", "peo_hook": "For Alaska worksite employers facing $27,200+ family premiums and frontier primary-care shortages, adding our Preventative Care + Specialty WC layer saves ~$575/employee/yr while relieving HR benefits pressure."}, {"state": "West Virginia", "abbr": "WV", "priority": "Tier 1 \u00b7 High Premium + Acute Access Gap", "single_prem_meps": 8273, "family_prem_2024": 26094, "single_deductible": 2120, "hpsa_designations": 126, "hpsa_pop": 793019, "hpsa_need_met_pct": 0.3828, "practitioners_needed": 163, "source_note": "AHRQ MEPS-IC Research Findings #51 (2021-23) + SHADAC 2024 + KFF/HRSA HPSA", "agent_hook": "West Virginia single premiums hit $8,273/yr (+7.7% above US avg) with 793,019 residents in Primary Care HPSAs (only 38.3% of need met). Our 2-in-1 WC + Preventative Care bundle gives your 50+ life renewals immediate savings + care access.", "peo_hook": "West Virginia's 126 Primary Care HPSA designations and $26,094 avg family premiums make Preventative Care an easy win for your heavy-industry and staffing clients \u2014 without changing their underlying major medical plan."}, {"state": "Washington", "abbr": "WA", "priority": "Tier 1 \u00b7 High Family Cost + 4.1M HPSA Pop", "single_prem_meps": 7483, "family_prem_2024": 26850, "single_deductible": 1890, "hpsa_designations": 238, "hpsa_pop": 4101131, "hpsa_need_met_pct": 0.4541, "practitioners_needed": 685, "source_note": "AHRQ MEPS-IC (2021-23) + SHADAC/CFHIC 2024 + KFF/HRSA HPSA", "agent_hook": "Washington has 238 Primary Care HPSAs covering 4.1M residents (only 45.4% of need met; 685 physicians short) and ~$26,850 family premiums. Pairing specialty WC with PayGo + Preventative Care gives your trucking & staffing AOR accounts a real edge.", "peo_hook": "With 4.1M Washington residents in Primary Care shortage areas and family premiums nearing $27K, our Preventative Care + Wholesale WC program helps PEOs protect margin and retain Pacific NW clients."}, {"state": "Oregon", "abbr": "OR", "priority": "Tier 1 \u00b7 Eric Priority State (NW Wedge)", "single_prem_meps": 7441, "family_prem_2024": 26150, "single_deductible": 1776, "hpsa_designations": 160, "hpsa_pop": 1022377, "hpsa_need_met_pct": 0.5128, "practitioners_needed": 169, "source_note": "AHRQ MEPS-IC + Oregon Health Authority (OHA) 2023-24 + KFF/HRSA HPSA", "agent_hook": "Over 1.02M Oregonians live in 160 Primary Care HPSAs (only 51.3% of need met) while family deductibles jumped ~35% since 2015 ($3,322 avg, OHA). Instead of cold-pitching benefits, we help Oregon AOR brokers bundle WC + PayGo + Preventative Care on 50+ life renewals.", "peo_hook": "Oregon small-to-mid employers face $26,150+ family premiums and 160 Primary Care shortage zones (OHA/HRSA). Adding our Preventative Care + Wholesale WC bundle lets your PEO deliver ~$575/EE/yr net employer savings on day one."}, {"state": "US National Avg", "abbr": "US", "priority": "Baseline Benchmark (MEPS-IC / KFF)", "single_prem_meps": 7683, "family_prem_2024": 25572, "single_deductible": 2085, "hpsa_designations": 8300, "hpsa_pop": 74000000, "hpsa_need_met_pct": 0.5, "practitioners_needed": 13000, "source_note": "AHRQ MEPS-IC Pooled Baseline (2021-23) + KFF Employer Health Benefits Survey 2024", "agent_hook": "US family premiums reached $25,572 in 2024 ($26,993 in 2025, KFF) with $2,085 avg single deductibles. Bundling WC + PayGo + Preventative Care turns a defensive renewal into a ~$80.4K combined savings story on a 120-driver fleet.", "peo_hook": "National family health costs jumped to $25,572 (2024) / $26,993 (2025) per KFF. Our wholesale WC + Preventative Care layer gives PEOs an instant non-disruptive cost offset."}]};
 let selectedStateAbbr = "OR";
 
-const SAMPLE_LEADS = [
-  { id: "LD-401", company: "Cascade Cold-Chain Logistics", niche: "Transportation / Trucking", wc: 78000, lives: 68, state: "OR", renewal: "45 days", mod: "1.26" },
-  { id: "LD-402", company: "Willamette Industrial Staffing", niche: "Temp Staffing", wc: 115000, lives: 110, state: "OR", renewal: "60 days", mod: "1.31" },
-  { id: "LD-403", company: "SoundView Commercial Framing", niche: "Construction", wc: 64000, lives: 54, state: "WA", renewal: "38 days", mod: "1.22" },
-  { id: "LD-404", company: "NorthStar Last-Mile Parcel DSP", niche: "Last-Mile Delivery", wc: 92000, lives: 82, state: "AK", renewal: "52 days", mod: "1.35" },
-];
+const ARCH_NODES = {
+  form5500: {
+    tag: "LAYER 1 · FEDERAL PUBLIC DATA",
+    title: "DOL Form 5500 + Schedule A",
+    role: "Identifies 50+ employee accounts AND literally names the incumbent retail insurance agency/broker (Schedule A) earning commission on that account.",
+    inputs: "Public Department of Labor Form 5500 bulk CSVs (annual filings).",
+    formula: "Filter active_participants >= 50 + target NAICS -> extract Plan Year End (X-Date) + Schedule A Broker Name & City.",
+    outputs: "Feeds (2) Account <-> AOR Graph with verified incumbent broker targets."
+  },
+  osha_fmcsa: {
+    tag: "LAYER 1 · RISK & MOD SIGNALS",
+    title: "OSHA ITA 300A & FMCSA SAFER",
+    role: "Detects underwriting pain (high injury rates & crash alerts) that predicts rising Ex-Mods (> 1.15) and carrier non-renewals.",
+    inputs: "Public OSHA 300A establishment CSVs + FMCSA DOT Motor Carrier Census.",
+    formula: "OSHA DART rate > industry benchmark OR FMCSA power_units >= 20 (~$50K+ WC) with BASIC safety alert.",
+    outputs: "Feeds (3) WC Conversion Scorer (+20 pts Pain Signal)."
+  },
+  state_wc: {
+    tag: "LAYER 1 · COVERAGE & PEO UNIVERSE",
+    title: "State WC Lookups + IRS CPEO",
+    role: "Confirms exact WC policy expiration date (X-date), flags Assigned Risk / State Fund carriers, and ingests 100% of active IRS Certified PEOs.",
+    inputs: "OR DCBS, FL DWC, TX TDI, NY WCB coverage lookups + irs.gov active-cpeos.pdf (122 live entities).",
+    formula: "Extract policy_exp_date (exact X-date) + flag State Fund / Assigned Risk carrier + deduplicate CPEO subsidiaries.",
+    outputs: "Feeds Tab 2 Live IRS CPEO Dataset & (3) 60-150 Day X-Date Queue."
+  },
+  kff_hrsa: {
+    tag: "LAYER 1 · REGIONAL PAIN PROOF",
+    title: "AHRQ MEPS-IC & HRSA HPSA",
+    role: "Supplies verified state/county healthcare cost & primary-care shortage stats so outreach leads with credible local proof instead of generic pitches.",
+    inputs: "AHRQ MEPS-IC state/firm-size tables, Oregon OHA, KFF, and HRSA HPSA shortage designations.",
+    formula: "Match employer/agent state & county -> inject verified family premium & unmet primary-care gap %.",
+    outputs: "Feeds Tab 3 State Data & Momentum outreach personalization fields."
+  },
+  entity_res: {
+    tag: "LAYER 2 · ENTITY RESOLUTION",
+    title: "Account <-> Incumbent AOR Graph",
+    role: "Eliminates duplicate LLCs (e.g., 18 ADP TotalSource entities -> 1 brand) and links every 50+ W-2 target employer to its incumbent retail agency.",
+    inputs: "Form 5500, OSHA, FMCSA, IRS CPEO, and existing Momentum CRM export.",
+    formula: "Normalize legal names + EIN/DOT/Address matching -> suppress existing Momentum duplicates.",
+    outputs: "Clean unified entity records ready for niche gating."
+  },
+  niche_filter: {
+    tag: "LAYER 2 · QUALITY GATE",
+    title: "Niche & Agency Website Classifier",
+    role: "Prevents wasted outreach by verifying agencies actually write commercial Trucking, Temp Staffing, Last-Mile Delivery, or Construction — blocking personal-lines shops.",
+    inputs: "Agency websites, NAICS codes, and Eric's Ideal Agent Profile rules.",
+    formula: "Pass only commercial AOR specialists matching 50+ lives / $50K+ WC book profile.",
+    outputs: "Verified PASS-only agency list sent to Contact Enrichment."
+  },
+  enrichment: {
+    tag: "LAYER 2 · CONTACT ENRICHMENT",
+    title: "Decision-Maker Contact Waterfall",
+    role: "Turns company-level public records into callable people: VP of Risk, VP of Benefits, CFO (PEOs), and Commercial AOR Producers (Agencies).",
+    inputs: "PASS-only parent brands & agencies -> Apollo / Sales Navigator / verified email waterfall.",
+    formula: "Verify work email (SMTP/bounce check) + direct dial + LinkedIn profile URL.",
+    outputs: "Contact-ready records (+15 pts in Conversion Scorer)."
+  },
+  scoring: {
+    tag: "LAYER 3 · QUALIFICATION MODEL",
+    title: "0-100 WC Conversion Scorer",
+    role: "Ranks every account and broker objectively by conversion probability before touching Momentum or spending outreach credits.",
+    inputs: "Enriched Account <-> AOR Graph + Pain Signals + X-Date.",
+    formula: "Size/Premium (30) + Niche Fit (20) + High-Mod/Pain (20) + 60-150d X-Date (15) + Verified Contact (15).",
+    outputs: "Tier A (>=75) Immediate Action | Tier B (50-74) X-Date Queue | Tier C (<50) Dropped."
+  },
+  xdate_queue: {
+    tag: "LAYER 3 · TIMING ENGINE",
+    title: "60-150 Day X-Date Trigger Queue",
+    role: "Captures renewal timing (~80% of WC conversion) so non-renewing accounts are never wasted — they automatically wake up 120 days before next renewal.",
+    inputs: "Policy expiration dates from State WC lookups, Form 5500, and Momentum.",
+    formula: "IF days_to_renewal BETWEEN 60 AND 150 -> promote to active outreach / call task.",
+    outputs: "Timed warm follow-up tasks inside Momentum."
+  },
+  lead_router: {
+    tag: "LAYER 3 · ROUTING",
+    title: "Tier A / Round-Robin Lead Router",
+    role: "Routes scored leads by channel: AOR outreach sequences, 1-click Whale PEO approval, or $50K+ telemarketed renewal Round-Robin Lead-Drop / Internal Direct.",
+    inputs: "Tier A scored accounts + telemarketed $50K+ WC renewal feed.",
+    formula: "Route by segment: Path 1 AORs | Path 2 Top-50 PEO Gate | Uber-Style 1st-to-Claim vs Internal Direct.",
+    outputs: "Structured assignment payloads pushed to Momentum."
+  },
+  momentum_sync: {
+    tag: "LAYER 4 · SYSTEM OF RECORD",
+    title: "Momentum (NowCerts) REST API",
+    role: "Zero CRM migration — Eric keeps Momentum as the single source of truth for agents, X-dates, lead claims, tasks, and bound policies.",
+    inputs: "Scored, deduplicated JSON payloads via n8n webhook bridge.",
+    formula: "Upsert via Momentum REST API (/api/Insured/InsertOrUpdate & /api/Task/Insert) with custom trigger tags.",
+    outputs: "Live records, X-dates, and click-to-call queues inside Momentum."
+  },
+  attribution: {
+    tag: "LAYER 4 · CLOSED LOOP",
+    title: "'What Converts' Attribution Ledger",
+    role: "Answers the long-term business question: which exact Niche x Trigger x Channel produces replies, quotes, and bound WC policies.",
+    inputs: "Momentum deal stage webhooks (Replied -> Quoted -> Bound -> Lost).",
+    formula: "Group conversion rate & revenue by trigger_source (OSHA High-Mod vs X-Date vs Lead-Drop vs PEO).",
+    outputs: "Monthly feedback loop that doubles down on the highest-converting data segments."
+  }
+};
 
-const AGENTS = [
-  { id: "AG-1", name: "Marcus Vance (AOR)", agency: "Pacific Fleet Risk Partners", niche: "Transportation & Last-Mile", phone: "(503) 555-0142" },
-  { id: "AG-2", name: "Elena Rostova (AOR)", agency: "Northwest Staffing Risk Group", niche: "Temp Staffing & Industrial", phone: "(206) 555-0198" },
-  { id: "AG-3", name: "Devon Brooks (AOR)", agency: "Summit Commercial Brokers", niche: "Construction & High-Mod WC", phone: "(907) 555-0176" },
-];
-
-let activeDrop = null;
-let leadLedger = [];
+function selectNode(key, el) {
+  document.querySelectorAll(".arch-node").forEach(n => n.classList.remove("selected"));
+  if (el) el.classList.add("selected");
+  const n = ARCH_NODES[key];
+  document.getElementById("archInspector").innerHTML = `
+    <div>
+      <span class="pill green">${n.tag}</span>
+      <h3 style="margin-top:8px; margin-bottom:6px;">${n.title}</h3>
+      <p style="font-size:12.5px; color:#cbd5e1; line-height:1.45;">${n.role}</p>
+      <div class="insp-block"><div class="insp-lbl">Inputs / Data Source</div>${n.inputs}</div>
+      <div class="insp-block"><div class="insp-lbl">Exact Logic / Formula</div>${n.formula}</div>
+      <div class="insp-block"><div class="insp-lbl">Downstream Output</div>${n.outputs}</div>
+    </div>
+    <div style="margin-top:10px; font-size:11px; color:#94a3b8;">Click any node on the left map to trace the full end-to-end data flow into Momentum.</div>
+  `;
+}
 
 function init() {
+  selectNode("form5500", document.querySelector(".arch-node"));
   const sf = document.getElementById("stateFilter");
   DATA.states.forEach(st => {
     const opt = document.createElement("option");
-    opt.value = st;
-    opt.textContent = st;
-    sf.appendChild(opt);
+    opt.value = st; opt.textContent = st; sf.appendChild(opt);
   });
-  calcQuote();
   renderTable();
   renderStateButtons();
   renderStateDetail();
-  renderAgentPhones();
   renderMomentumJson();
 }
 
@@ -584,72 +746,11 @@ function switchTab(id, btn) {
   if (id === "sync") renderMomentumJson();
 }
 
-/* -------- QW1 CALCULATOR -------- */
-function loadPreset(name, emp, wc, mod, pct, care, btn) {
-  document.querySelectorAll(".preset-btn").forEach(b => b.classList.remove("active"));
-  if (btn) btn.classList.add("active");
-  document.getElementById("acctName").value = name;
-  document.getElementById("inEmp").value = emp;
-  document.getElementById("inWc").value = wc;
-  document.getElementById("inMod").value = mod;
-  document.getElementById("inPct").value = pct;
-  document.getElementById("inCare").value = care;
-  calcQuote();
-}
-
-function calcQuote() {
-  const name = document.getElementById("acctName").value || "Commercial Account";
-  const emp = Number(document.getElementById("inEmp").value);
-  const wc = Number(document.getElementById("inWc").value);
-  const mod = Number(document.getElementById("inMod").value);
-  const pct = Number(document.getElementById("inPct").value);
-  const careRate = Number(document.getElementById("inCare").value);
-
-  document.getElementById("lblEmp").textContent = emp.toLocaleString() + " lives";
-  document.getElementById("lblWc").textContent = "$" + wc.toLocaleString();
-  document.getElementById("lblMod").textContent = mod.toFixed(2);
-  document.getElementById("lblPct").textContent = pct + "%";
-  document.getElementById("lblCare").textContent = "$" + careRate + " / yr";
-
-  const wcSave = Math.round(wc * (pct / 100));
-  const enrolled = Math.round(emp * 0.8);
-  const careSave = Math.round(enrolled * careRate);
-  const totalSave = wcSave + careSave;
-  const newWc = wc - wcSave;
-  const newTot = Math.max(0, newWc - careSave);
-  const offsetPct = ((totalSave / wc) * 100).toFixed(1);
-  const brokerRev = Math.round(wc * 0.06 + enrolled * 192);
-
-  document.getElementById("qsTitle").textContent = name;
-  document.getElementById("qsWcSave").textContent = "$" + wcSave.toLocaleString();
-  document.getElementById("qsWcSub").textContent = pct + "% WC savings on Ex-Mod " + mod.toFixed(2);
-  document.getElementById("qsCareSave").textContent = "$" + careSave.toLocaleString();
-  document.getElementById("qsCareSub").textContent = enrolled.toLocaleString() + " enrolled W-2s (80% participation)";
-  document.getElementById("qsTotalSave").textContent = "$" + totalSave.toLocaleString();
-  document.getElementById("qsOffsetPct").textContent = "Offsets " + offsetPct + "% of total WC spend";
-  document.getElementById("kpiBundle").textContent = "$" + totalSave.toLocaleString() + "/yr";
-
-  document.getElementById("tStatusWc").textContent = "$" + wc.toLocaleString();
-  document.getElementById("tNewWc").textContent = "$" + newWc.toLocaleString();
-  document.getElementById("tDiffWc").textContent = "-$" + wcSave.toLocaleString() + " saved";
-  document.getElementById("tNewCare").textContent = "-$" + careSave.toLocaleString() + " net offset";
-  document.getElementById("tDiffCare").textContent = "-$" + careSave.toLocaleString() + " saved";
-  document.getElementById("tStatusTot").textContent = "$" + wc.toLocaleString();
-  document.getElementById("tNewTot").textContent = "$" + newTot.toLocaleString();
-  document.getElementById("tDiffTot").textContent = "$" + totalSave.toLocaleString() + " / yr Total Savings";
-  document.getElementById("qsBrokerVal").textContent = "$" + brokerRev.toLocaleString() + " / yr";
-}
-
-/* -------- QW3 IRS CPEO EXPLORER -------- */
 function toggleApprove(brandName) {
   const b = DATA.parentBrands.find(x => x.brand === brandName);
   if (b) b.approved = !b.approved;
-  updateApprovedCount();
+  document.getElementById("kpiApproved").textContent = DATA.parentBrands.filter(x => x.approved).length;
   renderMomentumJson();
-}
-
-function updateApprovedCount() {
-  document.getElementById("kpiApproved").textContent = DATA.parentBrands.filter(b => b.approved).length;
 }
 
 function renderTable() {
@@ -658,7 +759,6 @@ function renderTable() {
   const mode = document.getElementById("viewMode").value;
   const head = document.getElementById("tableHead");
   const body = document.getElementById("tableBody");
-
   if (mode === "brands") {
     head.innerHTML = `<tr><th>1-Click Approve</th><th>Rank</th><th>Parent PEO Brand</th><th>IRS Entities</th><th>HQ Location</th><th>Earliest CPEO</th><th>Tier</th><th>Target Decision-Makers</th></tr>`;
     const rows = DATA.parentBrands.filter(b => (!q || b.brand.toLowerCase().includes(q) || b.hq_city.toLowerCase().includes(q)) && (!st || b.states_listed.includes(st)));
@@ -684,7 +784,7 @@ function renderTable() {
       <td>${e.effective_date}</td>
     </tr>`).join("");
   }
-  updateApprovedCount();
+  document.getElementById("kpiApproved").textContent = DATA.parentBrands.filter(x => x.approved).length;
 }
 
 function exportApprovedCsv() {
@@ -698,7 +798,6 @@ function exportApprovedCsv() {
   URL.revokeObjectURL(url);
 }
 
-/* -------- QW4 STATE PAIN -------- */
 function renderStateButtons() {
   document.getElementById("stateButtons").innerHTML = DATA.statePain.map(s => `
     <button class="state-btn ${s.abbr === selectedStateAbbr ? "active" : ""}" onclick="selectState('${s.abbr}')">
@@ -729,12 +828,12 @@ function renderStateDetail() {
     <div class="stat-row"><span>Physicians Needed to Clear Shortage</span><strong>${s.practitioners_needed.toLocaleString()}</strong></div>
     <div style="margin-top:12px; font-size:12px; color:#cbd5e1;">
       <strong>Unmet Primary Care Access Gap: ${unmetPct}%</strong> (Only ${(s.hpsa_need_met_pct * 100).toFixed(1)}% of federal need met)
-      <div class="bar-track"><div class="bar-fill" style="width:${unmetPct}%"></div></div>
+      <div class="bar-track"><div class="bar-fill warn" style="width:${unmetPct}%"></div></div>
     </div>
     <div style="margin-top:10px; font-size:11.5px; color:#94a3b8;">Source: ${s.source_note}</div>
   `;
   document.getElementById("stateHooksCard").innerHTML = `
-    <h3>Auto-Injected Sales Proof Copy (Zero Cold SMB Waste)</h3>
+    <h3>Data-Backed Local Proof Copy (Injected Into Momentum)</h3>
     <div class="hook-box">
       <div class="hook-label"><span>Path 1 · Retail AOR Agent Hook (${s.abbr})</span><button class="btn secondary" style="padding:3px 9px; font-size:11px;" onclick="copyText('agentHookTxt', this)">Copy</button></div>
       <div id="agentHookTxt">${s.agent_hook}</div>
@@ -746,112 +845,25 @@ function renderStateDetail() {
   `;
 }
 
-/* -------- QW5 UBER-STYLE LEAD-DROP SIMULATOR -------- */
-function dropLead(mode) {
-  const lead = SAMPLE_LEADS[Number(document.getElementById("leadPreset").value)];
-  const now = new Date().toLocaleTimeString();
-  if (mode === "internal_direct") {
-    activeDrop = { lead, mode, claimedBy: "Internal Direct Queue (Eric's Team)", claimedAt: now };
-    leadLedger.unshift({
-      time: now,
-      leadLabel: `${lead.company} ($${lead.wc.toLocaleString()} WC · ${lead.lives} W-2s)`,
-      mode: "Internal Direct Toggle",
-      owner: "Eric's Appointment-Setting Team",
-      rule: "Direct Business-Owner Outreach",
-      status: "Synced to Momentum"
-    });
-    document.getElementById("activeLeadBanner").innerHTML = `<span class="pill amber">INTERNAL DIRECT ROUTED</span> &nbsp;<strong>${lead.company} ($${lead.wc.toLocaleString()} WC)</strong> bypassed the Agent Pool and went straight to <strong>Eric's Internal Appointment-Setting Queue</strong> in Momentum at ${now}.`;
-  } else {
-    activeDrop = { lead, mode, claimedBy: null, claimedAt: null };
-    document.getElementById("activeLeadBanner").innerHTML = `<span class="pill green">LIVE BROADCAST ACTIVE</span> &nbsp;<strong>${lead.company} ($${lead.wc.toLocaleString()} WC · ${lead.niche} · Renewal in ${lead.renewal})</strong> sent via SMS + Email to 3 vetted Momentum agents. <strong>First agent to tap "Claim Lead" locks it atomically!</strong>`;
-  }
-  renderAgentPhones();
-  renderLeadLedger();
-  renderMomentumJson();
-}
-
-function claimLead(agentId) {
-  if (!activeDrop || activeDrop.claimedBy) return;
-  const ag = AGENTS.find(a => a.id === agentId);
-  const now = new Date().toLocaleTimeString();
-  activeDrop.claimedBy = ag.name;
-  activeDrop.claimedAt = now;
-  leadLedger.unshift({
-    time: now,
-    leadLabel: `${activeDrop.lead.company} ($${activeDrop.lead.wc.toLocaleString()} WC · ${activeDrop.lead.lives} W-2s)`,
-    mode: "Uber-Style 1st-to-Claim",
-    owner: `${ag.name} (${ag.agency})`,
-    rule: "First-Look WC Pricing Accepted",
-    status: "Locked & Assigned in Momentum"
-  });
-  document.getElementById("activeLeadBanner").innerHTML = `<span class="pill green">ATOMICALLY LOCKED AT ${now}</span> &nbsp;<strong>${ag.name}</strong> claimed <strong>${activeDrop.lead.company} ($${activeDrop.lead.wc.toLocaleString()} WC)</strong> and accepted PayGo's first-look WC pricing rule. All other agents immediately see <strong>"Already Claimed"</strong>.`;
-  renderAgentPhones();
-  renderLeadLedger();
-  renderMomentumJson();
-}
-
-function renderAgentPhones() {
-  const wrap = document.getElementById("agentPhones");
-  wrap.innerHTML = AGENTS.map(ag => {
-    const isActive = activeDrop && activeDrop.mode === "agent_pool";
-    const isWinner = isActive && activeDrop.claimedBy === ag.name;
-    const isLocked = isActive && activeDrop.claimedBy && !isWinner;
-    const cardCls = isWinner ? "phone-card won" : (isLocked ? "phone-card locked" : "phone-card");
-    let bubble = `<div class="sms-bubble" style="color:var(--muted);">Waiting for next $50K+ WC renewal lead broadcast...</div>`;
-    let btnHtml = `<button class="btn secondary" disabled style="width:100%;">Standby (Momentum Pool)</button>`;
-    if (isActive) {
-      const l = activeDrop.lead;
-      bubble = `<div class="sms-bubble"><strong>SMS Alert · PayGo Lead-Drop</strong><br/>$${l.wc.toLocaleString()} WC Renewal · ${l.niche} (${l.lives} W-2s, ${l.state}, Mod ${l.mod}). Renewal in ${l.renewal}.<br/><span style="color:#6ee7b7;">Condition: PayGo gets 1st look on WC pricing.</span></div>`;
-      if (isWinner) {
-        btnHtml = `<button class="btn" disabled style="width:100%;">CLAIMED BY YOU (${activeDrop.claimedAt}) · Synced to Momentum</button>`;
-      } else if (isLocked) {
-        btnHtml = `<button class="btn secondary" disabled style="width:100%;">ALREADY CLAIMED — LOCKED</button>`;
-      } else {
-        btnHtml = `<button class="btn" style="width:100%;" onclick="claimLead('${ag.id}')">1-Tap Claim Lead (Accept 1st-Look Rule)</button>`;
-      }
-    }
-    return `<div class="${cardCls}">
-      <div>
-        <div style="display:flex; justify-content:space-between; align-items:center;">
-          <strong>${ag.name}</strong>
-          <span class="pill ${isWinner ? "green" : (isLocked ? "rose" : "blue")}">${isWinner ? "WON LEAD" : (isLocked ? "LOCKED OUT" : "VETTED AOR")}</span>
-        </div>
-        <div style="font-size:11.5px; color:var(--muted); margin-top:2px;">${ag.agency} · ${ag.niche} · ${ag.phone}</div>
-        ${bubble}
-      </div>
-      ${btnHtml}
-    </div>`;
-  }).join("");
-}
-
-function renderLeadLedger() {
-  document.getElementById("kpiLeadsClaimed").textContent = leadLedger.length;
-  if (!leadLedger.length) return;
-  document.getElementById("leadLedgerBody").innerHTML = leadLedger.map(r => `<tr>
-    <td style="color:var(--muted);">${r.time}</td>
-    <td><strong>${r.leadLabel}</strong></td>
-    <td><span class="pill ${r.mode.includes("Internal") ? "amber" : "indigo"}">${r.mode}</span></td>
-    <td>${r.owner}</td>
-    <td style="color:#6ee7b7;">${r.rule}</td>
-    <td><span class="pill green">${r.status}</span></td>
-  </tr>`).join("");
-}
-
-/* -------- TAB 5: MOMENTUM JSON -------- */
 function renderMomentumJson() {
   const approved = DATA.parentBrands.filter(b => b.approved).slice(0, 4);
   const st = DATA.statePain.find(x => x.abbr === selectedStateAbbr);
   const payload = {
     target_system: "Momentum (NowCerts) REST API",
-    endpoints: ["POST /api/Insured/InsertOrUpdate", "POST /api/Task/Insert"],
-    qw3_approved_whale_peos: approved.map(b => ({
+    endpoint: "POST /api/Insured/InsertOrUpdate",
+    scoring_model: "v1_wc_conversion_triggers (Size 30 + Niche 20 + Pain 20 + XDate 15 + Contact 15)",
+    approved_whale_peos: approved.map(b => ({
       commercial_name: b.brand,
       hq: b.hq_city + ", " + b.hq_state,
       irs_cpeo_entities: b.irs_entities_count,
       target_roles: ["VP of Risk", "VP of Benefits", "CFO"],
-      state_proof_injected: st.state + " ($" + st.family_prem_2024.toLocaleString() + " fam prem · " + st.hpsa_designations + " HPSAs)"
-    })),
-    qw5_latest_lead_drop: leadLedger[0] || { status: "Ready — drop a sample lead in Tab 4 to preview live assignment payload" }
+      state_benchmark: {
+        state: st.state,
+        avg_family_premium_usd: st.family_prem_2024,
+        hpsa_designations: st.hpsa_designations,
+        unmet_primary_care_pct: Number(((1 - st.hpsa_need_met_pct) * 100).toFixed(1))
+      }
+    }))
   };
   document.getElementById("jsonPreview").textContent = JSON.stringify(payload, null, 2);
 }
