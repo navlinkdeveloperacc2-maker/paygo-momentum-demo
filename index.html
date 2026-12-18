@@ -113,62 +113,40 @@
   }
   .card h3 { font-size: 15px; font-weight: 800; color: #fff; margin-bottom: 10px; }
 
-  /* Interactive Architecture Map */
+  /* Interactive SVG Architecture Flowchart */
   .arch-wrap {
     display: grid;
-    grid-template-columns: 1.55fr 1fr;
+    grid-template-columns: 1.7fr 1fr;
     gap: 14px;
     margin-bottom: 16px;
   }
-  @media (max-width: 1020px) { .arch-wrap { grid-template-columns: 1fr; } }
+  @media (max-width: 1080px) { .arch-wrap { grid-template-columns: 1fr; } }
   .arch-canvas {
     background: #070d1a;
     border: 1px solid var(--border);
     border-radius: 10px;
-    padding: 14px;
+    padding: 12px 14px;
     overflow-x: auto;
   }
-  .arch-lanes {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(150px, 1fr));
-    gap: 14px;
-    position: relative;
+  svg.arch-svg {
+    width: 100%;
+    min-width: 760px;
+    height: auto;
+    display: block;
   }
-  .lane-title {
-    font-size: 10px;
-    font-weight: 800;
-    letter-spacing: 0.1em;
-    color: #94a3b8;
-    text-transform: uppercase;
-    margin-bottom: 8px;
-    padding-bottom: 4px;
-    border-bottom: 1px dashed #24365b;
-  }
-  .arch-node {
-    background: #111c33;
-    border: 1.5px solid #24365b;
-    border-left: 4px solid var(--emerald);
-    border-radius: 8px;
-    padding: 9px 10px;
-    margin-bottom: 9px;
-    cursor: pointer;
+  .svg-node { cursor: pointer; }
+  .svg-node rect.node-bg {
+    fill: #111c33;
+    stroke: #2b4170;
+    stroke-width: 1.5;
+    rx: 8;
     transition: all 0.15s;
   }
-  .arch-node.l2 { border-left-color: var(--sky); }
-  .arch-node.l3 { border-left-color: var(--amber); }
-  .arch-node.l4 { border-left-color: var(--indigo); }
-  .arch-node:hover { transform: translateY(-1px); border-color: #6ee7b7; }
-  .arch-node.selected {
-    background: #162a4a;
-    border-color: var(--emerald);
-    box-shadow: 0 0 0 2px rgba(16,185,129,0.28);
-  }
-  .arch-node .n-tag { font-size: 9.5px; font-weight: 800; color: #34d399; text-transform: uppercase; letter-spacing: 0.06em; }
-  .arch-node.l2 .n-tag { color: var(--sky); }
-  .arch-node.l3 .n-tag { color: var(--amber); }
-  .arch-node.l4 .n-tag { color: var(--indigo); }
-  .arch-node .n-title { font-size: 12.5px; font-weight: 800; color: #fff; margin: 2px 0; }
-  .arch-node .n-sub { font-size: 11px; color: #94a3b8; line-height: 1.3; }
+  .svg-node:hover rect.node-bg { fill: #172747; stroke: #34d399; stroke-width: 2; }
+  .svg-node.selected rect.node-bg { fill: #162e4f; stroke: #10b981; stroke-width: 2.5; }
+  .edge { fill: none; stroke: #3b5380; stroke-width: 1.8; transition: stroke 0.15s, stroke-width 0.15s; }
+  .edge.active { stroke: #34d399; stroke-width: 2.6; }
+  .edge.feedback { stroke: #818cf8; stroke-dasharray: 5 4; stroke-width: 1.8; }
   .inspector {
     background: var(--panel);
     border: 1px solid var(--border);
@@ -371,87 +349,155 @@
   <div id="tab-plan" class="tab-panel active">
     <div class="arch-wrap">
       <div class="arch-canvas">
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-          <strong style="font-size:13.5px; color:#fff;">Interactive Data Architecture Map <span style="color:#94a3b8; font-weight:500;">(Click any node to inspect inputs, formula &amp; Momentum output)</span></strong>
-          <span class="pill green">4-Layer Data Pipeline</span>
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+          <strong style="font-size:13.5px; color:#fff;">Interactive Data Architecture Flowchart <span style="color:#94a3b8; font-weight:500;">(Click any box to trace live data flow &amp; formula)</span></strong>
+          <span class="pill green">Click Nodes to Highlight Paths</span>
         </div>
-        <div class="arch-lanes">
-          <div>
-            <div class="lane-title">1. Public Data Sources</div>
-            <div class="arch-node selected" onclick="selectNode('form5500', this)">
-              <div class="n-tag">Federal · DOL</div>
-              <div class="n-title">Form 5500 + Sched A</div>
-              <div class="n-sub">50+ lives · Incumbent AOR broker · Plan X-date</div>
-            </div>
-            <div class="arch-node" onclick="selectNode('osha_fmcsa', this)">
-              <div class="n-tag">Federal · Risk</div>
-              <div class="n-title">OSHA 300A &amp; FMCSA</div>
-              <div class="n-sub">DART injury rate · Fleet size · Crash alerts</div>
-            </div>
-            <div class="arch-node" onclick="selectNode('state_wc', this)">
-              <div class="n-tag">State · Bureaus</div>
-              <div class="n-title">State WC + IRS CPEO</div>
-              <div class="n-sub">Exact X-dates · State Fund flags · 122 CPEOs</div>
-            </div>
-            <div class="arch-node" onclick="selectNode('kff_hrsa', this)">
-              <div class="n-tag">Public · Proof</div>
-              <div class="n-title">MEPS-IC &amp; HRSA HPSA</div>
-              <div class="n-sub">OR/WA/AK/WV cost &amp; primary-care gaps</div>
-            </div>
-          </div>
+        <svg class="arch-svg" viewBox="0 0 880 415" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#4f6d9e" />
+            </marker>
+            <marker id="arrowActive" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#34d399" />
+            </marker>
+            <marker id="arrowPurple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#818cf8" />
+            </marker>
+          </defs>
 
-          <div>
-            <div class="lane-title">2. Entity &amp; Contact Layer</div>
-            <div class="arch-node l2" onclick="selectNode('entity_res', this)">
-              <div class="n-tag">Graph · Dedupe</div>
-              <div class="n-title">Account ↔ AOR Graph</div>
-              <div class="n-sub">Collapse LLCs &rarr; Brand; link employer to AOR</div>
-            </div>
-            <div class="arch-node l2" onclick="selectNode('niche_filter', this)">
-              <div class="n-tag">AI Classifier</div>
-              <div class="n-title">Niche &amp; Website Gate</div>
-              <div class="n-sub">Keep Trucking/Staffing/Last-Mile; drop P&amp;C noise</div>
-            </div>
-            <div class="arch-node l2" onclick="selectNode('enrichment', this)">
-              <div class="n-tag">Contact Data</div>
-              <div class="n-title">Decision-Maker Enrich</div>
-              <div class="n-sub">VP Risk, CFO, AOR Producer emails + dials</div>
-            </div>
-          </div>
+          <!-- Swimlane Backgrounds -->
+          <rect x="8" y="8" width="196" height="362" rx="10" fill="#0c162b" stroke="#1e2d4d" />
+          <rect x="228" y="8" width="196" height="362" rx="10" fill="#0c162b" stroke="#1e2d4d" />
+          <rect x="448" y="8" width="196" height="362" rx="10" fill="#0c162b" stroke="#1e2d4d" />
+          <rect x="668" y="8" width="204" height="362" rx="10" fill="#0c162b" stroke="#1e2d4d" />
 
-          <div>
-            <div class="lane-title">3. Conversion Engine</div>
-            <div class="arch-node l3" onclick="selectNode('scoring', this)">
-              <div class="n-tag">0–100 Model</div>
-              <div class="n-title">WC Conversion Scorer</div>
-              <div class="n-sub">Size (30) + Niche (20) + Pain (20) + Timing (15)</div>
-            </div>
-            <div class="arch-node l3" onclick="selectNode('xdate_queue', this)">
-              <div class="n-tag">Timing Trigger</div>
-              <div class="n-title">60–150 Day X-Date Queue</div>
-              <div class="n-sub">Auto-fires right before carrier rate hikes</div>
-            </div>
-            <div class="arch-node l3" onclick="selectNode('lead_router', this)">
-              <div class="n-tag">Routing Logic</div>
-              <div class="n-title">Tier A / Lead-Drop Gate</div>
-              <div class="n-sub">AOR Outreach · Whale PEOs · Round-Robin Pool</div>
-            </div>
-          </div>
+          <!-- Lane Headers -->
+          <text x="106" y="29" text-anchor="middle" fill="#34d399" font-size="10.5" font-weight="800" letter-spacing="1">1. PUBLIC DATA SOURCES</text>
+          <text x="326" y="29" text-anchor="middle" fill="#38bdf8" font-size="10.5" font-weight="800" letter-spacing="1">2. ENTITY &amp; CONTACT</text>
+          <text x="546" y="29" text-anchor="middle" fill="#f59e0b" font-size="10.5" font-weight="800" letter-spacing="1">3. CONVERSION ENGINE</text>
+          <text x="770" y="29" text-anchor="middle" fill="#818cf8" font-size="10.5" font-weight="800" letter-spacing="1">4. MOMENTUM &amp; LOOP</text>
 
-          <div>
-            <div class="lane-title">4. Momentum &amp; Proof</div>
-            <div class="arch-node l4" onclick="selectNode('momentum_sync', this)">
-              <div class="n-tag">System of Record</div>
-              <div class="n-title">Momentum REST API</div>
-              <div class="n-sub">Zero CRM switch; syncs X-dates, tags &amp; tasks</div>
-            </div>
-            <div class="arch-node l4" onclick="selectNode('attribution', this)">
-              <div class="n-tag">Closed Loop</div>
-              <div class="n-title">"What Converts" Ledger</div>
-              <div class="n-sub">Reply &rarr; Quote &rarr; Bound by Niche &times; Trigger</div>
-            </div>
-          </div>
-        </div>
+          <!-- Connecting Arrows (Edges) -->
+          <path class="edge" data-from="form5500" data-to="entity_res" d="M 192 80 C 215 80, 215 88, 240 88" marker-end="url(#arrow)" />
+          <path class="edge" data-from="osha_fmcsa" data-to="entity_res" d="M 192 158 C 215 158, 215 104, 240 104" marker-end="url(#arrow)" />
+          <path class="edge" data-from="state_wc" data-to="entity_res" d="M 192 238 C 218 238, 215 118, 240 118" marker-end="url(#arrow)" />
+          <path class="edge" data-from="kff_hrsa" data-to="enrichment" d="M 192 318 C 215 318, 215 294, 240 294" marker-end="url(#arrow)" />
+
+          <path class="edge" data-from="entity_res" data-to="niche_filter" d="M 326 128 L 326 156" marker-end="url(#arrow)" />
+          <path class="edge" data-from="niche_filter" data-to="enrichment" d="M 326 226 L 326 254" marker-end="url(#arrow)" />
+
+          <path class="edge" data-from="entity_res" data-to="scoring" d="M 412 96 C 434 96, 434 92, 460 92" marker-end="url(#arrow)" />
+          <path class="edge" data-from="niche_filter" data-to="scoring" d="M 412 192 C 434 192, 434 106, 460 106" marker-end="url(#arrow)" />
+          <path class="edge" data-from="enrichment" data-to="scoring" d="M 412 288 C 436 288, 436 120, 460 120" marker-end="url(#arrow)" />
+
+          <path class="edge" data-from="scoring" data-to="xdate_queue" d="M 546 130 L 546 156" marker-end="url(#arrow)" />
+          <path class="edge" data-from="xdate_queue" data-to="lead_router" d="M 546 226 L 546 254" marker-end="url(#arrow)" />
+
+          <path class="edge" data-from="scoring" data-to="momentum_sync" d="M 632 96 C 655 96, 655 112, 680 112" marker-end="url(#arrow)" />
+          <path class="edge" data-from="xdate_queue" data-to="momentum_sync" d="M 632 192 C 655 192, 655 130, 680 130" marker-end="url(#arrow)" />
+          <path class="edge" data-from="lead_router" data-to="momentum_sync" d="M 632 288 C 656 288, 656 146, 680 146" marker-end="url(#arrow)" />
+
+          <path class="edge" data-from="momentum_sync" data-to="attribution" d="M 770 166 L 770 218" marker-end="url(#arrow)" />
+
+          <!-- Closed-Loop Feedback Arrow (Attribution -> Scoring) -->
+          <path class="edge feedback" data-from="attribution" data-to="scoring" d="M 770 296 L 770 392 L 546 392 L 546 332" marker-end="url(#arrowPurple)" />
+          <text x="658" y="406" text-anchor="middle" fill="#a5b4fc" font-size="10" font-weight="700">CLOSED-LOOP FEEDBACK: BOUND WC DEALS RE-WEIGHT SCORING &amp; BUDGET</text>
+
+          <!-- LANE 1 NODES -->
+          <g class="svg-node selected" data-id="form5500" onclick="selectNode('form5500')">
+            <rect class="node-bg" x="20" y="46" width="172" height="66" />
+            <rect x="20" y="46" width="4.5" height="66" rx="2" fill="#10b981" />
+            <text x="32" y="63" fill="#34d399" font-size="9" font-weight="800">FEDERAL · DOL</text>
+            <text x="32" y="80" fill="#ffffff" font-size="12" font-weight="800">Form 5500 + Sched A</text>
+            <text x="32" y="96" fill="#94a3b8" font-size="10">50+ lives · AOR broker · X-date</text>
+          </g>
+          <g class="svg-node" data-id="osha_fmcsa" onclick="selectNode('osha_fmcsa')">
+            <rect class="node-bg" x="20" y="125" width="172" height="66" />
+            <rect x="20" y="125" width="4.5" height="66" rx="2" fill="#10b981" />
+            <text x="32" y="142" fill="#34d399" font-size="9" font-weight="800">FEDERAL · RISK PAIN</text>
+            <text x="32" y="159" fill="#ffffff" font-size="12" font-weight="800">OSHA 300A &amp; FMCSA</text>
+            <text x="32" y="175" fill="#94a3b8" font-size="10">High DART · Fleet size · Alerts</text>
+          </g>
+          <g class="svg-node" data-id="state_wc" onclick="selectNode('state_wc')">
+            <rect class="node-bg" x="20" y="204" width="172" height="66" />
+            <rect x="20" y="204" width="4.5" height="66" rx="2" fill="#10b981" />
+            <text x="32" y="221" fill="#34d399" font-size="9" font-weight="800">STATE WC + IRS</text>
+            <text x="32" y="238" fill="#ffffff" font-size="12" font-weight="800">State WC + IRS CPEO</text>
+            <text x="32" y="254" fill="#94a3b8" font-size="10">X-dates · State Fund · 122 CPEOs</text>
+          </g>
+          <g class="svg-node" data-id="kff_hrsa" onclick="selectNode('kff_hrsa')">
+            <rect class="node-bg" x="20" y="283" width="172" height="66" />
+            <rect x="20" y="283" width="4.5" height="66" rx="2" fill="#10b981" />
+            <text x="32" y="300" fill="#34d399" font-size="9" font-weight="800">REGIONAL PROOF</text>
+            <text x="32" y="317" fill="#ffffff" font-size="12" font-weight="800">MEPS-IC &amp; HRSA HPSA</text>
+            <text x="32" y="333" fill="#94a3b8" font-size="10">OR/WA/AK/WV cost &amp; care gaps</text>
+          </g>
+
+          <!-- LANE 2 NODES -->
+          <g class="svg-node" data-id="entity_res" onclick="selectNode('entity_res')">
+            <rect class="node-bg" x="240" y="58" width="172" height="70" />
+            <rect x="240" y="58" width="4.5" height="70" rx="2" fill="#38bdf8" />
+            <text x="252" y="76" fill="#38bdf8" font-size="9" font-weight="800">GRAPH · DEDUPE</text>
+            <text x="252" y="93" fill="#ffffff" font-size="12" font-weight="800">Account &harr; AOR Graph</text>
+            <text x="252" y="109" fill="#94a3b8" font-size="10">Link 50+ W-2 firm to AOR broker</text>
+          </g>
+          <g class="svg-node" data-id="niche_filter" onclick="selectNode('niche_filter')">
+            <rect class="node-bg" x="240" y="156" width="172" height="70" />
+            <rect x="240" y="156" width="4.5" height="70" rx="2" fill="#38bdf8" />
+            <text x="252" y="174" fill="#38bdf8" font-size="9" font-weight="800">QUALITY GATE</text>
+            <text x="252" y="191" fill="#ffffff" font-size="12" font-weight="800">Niche &amp; Website Gate</text>
+            <text x="252" y="207" fill="#94a3b8" font-size="10">Trucking/Staffing only; no P&amp;C</text>
+          </g>
+          <g class="svg-node" data-id="enrichment" onclick="selectNode('enrichment')">
+            <rect class="node-bg" x="240" y="254" width="172" height="70" />
+            <rect x="240" y="254" width="4.5" height="70" rx="2" fill="#38bdf8" />
+            <text x="252" y="272" fill="#38bdf8" font-size="9" font-weight="800">CONTACT WATERFALL</text>
+            <text x="252" y="289" fill="#ffffff" font-size="12" font-weight="800">Decision-Maker Enrich</text>
+            <text x="252" y="305" fill="#94a3b8" font-size="10">VP Risk · CFO · AOR email/dial</text>
+          </g>
+
+          <!-- LANE 3 NODES -->
+          <g class="svg-node" data-id="scoring" onclick="selectNode('scoring')">
+            <rect class="node-bg" x="460" y="58" width="172" height="72" />
+            <rect x="460" y="58" width="4.5" height="72" rx="2" fill="#f59e0b" />
+            <text x="472" y="76" fill="#f59e0b" font-size="9" font-weight="800">0–100 MODEL</text>
+            <text x="472" y="93" fill="#ffffff" font-size="12" font-weight="800">WC Conversion Scorer</text>
+            <text x="472" y="109" fill="#94a3b8" font-size="10">Size 30 · Niche 20 · Pain 20</text>
+          </g>
+          <g class="svg-node" data-id="xdate_queue" onclick="selectNode('xdate_queue')">
+            <rect class="node-bg" x="460" y="156" width="172" height="70" />
+            <rect x="460" y="156" width="4.5" height="70" rx="2" fill="#f59e0b" />
+            <text x="472" y="174" fill="#f59e0b" font-size="9" font-weight="800">TIMING ENGINE</text>
+            <text x="472" y="191" fill="#ffffff" font-size="12" font-weight="800">60–150d X-Date Queue</text>
+            <text x="472" y="207" fill="#94a3b8" font-size="10">Fires before carrier rate hikes</text>
+          </g>
+          <g class="svg-node" data-id="lead_router" onclick="selectNode('lead_router')">
+            <rect class="node-bg" x="460" y="254" width="172" height="70" />
+            <rect x="460" y="254" width="4.5" height="70" rx="2" fill="#f59e0b" />
+            <text x="472" y="272" fill="#f59e0b" font-size="9" font-weight="800">SEGMENT ROUTER</text>
+            <text x="472" y="289" fill="#ffffff" font-size="12" font-weight="800">Tier A / Lead-Drop</text>
+            <text x="472" y="305" fill="#94a3b8" font-size="10">AOR · PEO Gate · Round-Robin</text>
+          </g>
+
+          <!-- LANE 4 NODES -->
+          <g class="svg-node" data-id="momentum_sync" onclick="selectNode('momentum_sync')">
+            <rect class="node-bg" x="680" y="88" width="180" height="78" />
+            <rect x="680" y="88" width="4.5" height="78" rx="2" fill="#818cf8" />
+            <text x="692" y="107" fill="#a5b4fc" font-size="9" font-weight="800">SYSTEM OF RECORD</text>
+            <text x="692" y="125" fill="#ffffff" font-size="12.5" font-weight="800">Momentum REST API</text>
+            <text x="692" y="142" fill="#94a3b8" font-size="10">Zero CRM switch · X-dates &amp; tasks</text>
+            <text x="692" y="156" fill="#6ee7b7" font-size="9.5" font-weight="700">POST /api/Insured/InsertOrUpdate</text>
+          </g>
+          <g class="svg-node" data-id="attribution" onclick="selectNode('attribution')">
+            <rect class="node-bg" x="680" y="218" width="180" height="78" />
+            <rect x="680" y="218" width="4.5" height="78" rx="2" fill="#818cf8" />
+            <text x="692" y="237" fill="#a5b4fc" font-size="9" font-weight="800">CLOSED-LOOP ANALYTICS</text>
+            <text x="692" y="255" fill="#ffffff" font-size="12.5" font-weight="800">"What Converts" Ledger</text>
+            <text x="692" y="272" fill="#94a3b8" font-size="10">Reply &rarr; Quote &rarr; Bound rate</text>
+            <text x="692" y="286" fill="#a5b4fc" font-size="9.5" font-weight="700">By Niche &times; Trigger &times; Channel</text>
+          </g>
+        </svg>
       </div>
 
       <div class="inspector" id="archInspector"></div>
@@ -708,9 +754,17 @@ const ARCH_NODES = {
   }
 };
 
-function selectNode(key, el) {
-  document.querySelectorAll(".arch-node").forEach(n => n.classList.remove("selected"));
-  if (el) el.classList.add("selected");
+function selectNode(key) {
+  document.querySelectorAll(".svg-node").forEach(n => {
+    n.classList.toggle("selected", n.getAttribute("data-id") === key);
+  });
+  document.querySelectorAll(".edge").forEach(e => {
+    const active = e.getAttribute("data-from") === key || e.getAttribute("data-to") === key;
+    e.classList.toggle("active", active);
+    if (!e.classList.contains("feedback")) {
+      e.setAttribute("marker-end", active ? "url(#arrowActive)" : "url(#arrow)");
+    }
+  });
   const n = ARCH_NODES[key];
   document.getElementById("archInspector").innerHTML = `
     <div>
@@ -721,12 +775,12 @@ function selectNode(key, el) {
       <div class="insp-block"><div class="insp-lbl">Exact Logic / Formula</div>${n.formula}</div>
       <div class="insp-block"><div class="insp-lbl">Downstream Output</div>${n.outputs}</div>
     </div>
-    <div style="margin-top:10px; font-size:11px; color:#94a3b8;">Click any node on the left map to trace the full end-to-end data flow into Momentum.</div>
+    <div style="margin-top:10px; font-size:11px; color:#94a3b8;">Click any box on the flowchart to highlight its connected data paths and inspect its formula.</div>
   `;
 }
 
 function init() {
-  selectNode("form5500", document.querySelector(".arch-node"));
+  selectNode("form5500");
   const sf = document.getElementById("stateFilter");
   DATA.states.forEach(st => {
     const opt = document.createElement("option");
